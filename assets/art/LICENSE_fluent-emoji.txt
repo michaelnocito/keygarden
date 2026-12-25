@@ -1,5 +1,6 @@
 Fluent Emoji 3D art by Microsoft (github.com/microsoft/fluentui-emoji)
 Used for the *_3d_v01.webp pictures in this folder, resized to 160 px.
+soil_3d_v01.webp is the soil mound cut from the seedling picture.
 
 MIT License
 

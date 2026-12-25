@@ -14,7 +14,7 @@ const inlineArt = (text) => text.replace(/assets\/art\/([\w-]+_3d_v01\.webp)/g, 
 const smHead = inlineArt(block("soft-modern")).replace(/<link [^>]*>/g, "");
 const smBody = block("soft-modern-js");
 // Pictures used by the components (<Pic n="..."/>): pass every one in as window.KG_ART.
-const names = [...new Set([...app.matchAll(/(?:pic:|<Pic n=)"([a-z_]+)"/g)].map((m) => m[1]))].sort();
+const names = [...new Set([...app.matchAll(/(?:pic:|<(?:Pic|Ob) n=)"([a-z_]+)"/g)].map((m) => m[1]))].sort();
 const art = JSON.stringify(Object.fromEntries(names.map((n) => [n, inlineArt(`assets/art/${n}_3d_v01.webp`)])));
 
 const compiled = Babel.transform(app, { presets: ["react"] }).code;
