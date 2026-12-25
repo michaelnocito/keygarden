@@ -1979,7 +1979,13 @@ function App() {
         store.save({ welcomeSeen: true }); return nx; }), []);
     const startApp = useCallback(() => { store.save({ welcomeSeen: true }); setWelcome(false); setMode("drill"); }, []);
     const toggleMute = () => setMuted(m => !m);
-    const resetAll = () => { store.clear(); setStats(blankStatsFor(ACTIVE_TPL)); setSketch(blankSketch()); setStreak(blankStreak()); setGarden(blankGarden()); setTier(blankTier()); setMastered({}); setLevel("Words"); setDiff("normal"); setAutoAdvance(true); setSens(0.4); setRelaxOn(false); setMuted(true); setWelcome(true); setBreathe(0); setShowSet(false); setTplId(null); };
+    const [askReset, setAskReset] = useState(false);
+    useEffect(() => { if (!showSet)
+        setAskReset(false); }, [showSet]);
+    const resetAll = () => { if (!askReset) {
+        setAskReset(true);
+        return;
+    } setAskReset(false); store.clear(); setStats(blankStatsFor(ACTIVE_TPL)); setSketch(blankSketch()); setStreak(blankStreak()); setGarden(blankGarden()); setTier(blankTier()); setMastered({}); setLevel("Words"); setDiff("normal"); setAutoAdvance(true); setSens(0.4); setRelaxOn(false); setMuted(true); setWelcome(true); setBreathe(0); setShowSet(false); setTplId(null); };
     const sensLabel = sens < 0.25 ? "Rarely" : sens < 0.55 ? "Calm" : sens < 0.8 ? "Attentive" : "Eager";
     const total = useMemo(() => Object.values(stats).reduce((s, x) => s + x.attempts, 0), [stats]);
     if (NO_PHYSICAL_KB)
@@ -2094,7 +2100,7 @@ function App() {
                     "Garden last checked on ",
                     garden.lastVisit,
                     ". New visitors can arrive once a day."),
-                React.createElement("button", { className: "kf-reset", onClick: resetAll }, "Reset progress & settings")))),
+                React.createElement("button", { className: "kf-reset", onClick: resetAll }, askReset ? "Press again to erase everything" : React.createElement(React.Fragment, null, "Reset progress & settings"))))),
         React.createElement("div", { className: "kf-stage" },
             React.createElement("aside", { className: "kf-rail" },
                 React.createElement(ProgressRail, { stats: stats, attempts: total, sketch: sketch, streak: streak, onFocus: startFocus, onSave: saveSketch, onDiscard: discardSketch, tier: tier, mastered: mastered, diff: diff, fieldLabel: ACTIVE_TPL.label })),
