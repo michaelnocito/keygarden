@@ -28,17 +28,17 @@
     gtag('config', 'G-6C09BL3WH1');
   </script>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Keygarden — symbol typing trainer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Keygarden: Symbol Typing Trainer</title>
 <link rel="canonical" href="https://michaelnocito.github.io/keygarden/">
-<meta name="description" content="A calm typing trainer for the brackets, braces, and operators that slow down people who work with data in SQL, Python, Excel, Tableau, and Power BI. No timer, no score, nothing to fail." />
-<meta property="og:title" content="Keygarden — symbol typing trainer" />
-<meta property="og:description" content="A calm typing trainer for the symbols your field runs on. No timer, no score, nothing to fail." />
+<meta name="description" content="A calm typing trainer for the brackets, punctuation and symbols in everyday work: spreadsheets, SQL, email, charting, code, IT and finance. No countdown, no grades, nothing to fail." />
+<meta property="og:title" content="Keygarden: Symbol Typing Trainer" />
+<meta property="og:description" content="A calm typing trainer for the symbols your field runs on. No countdown, no grades, nothing to fail." />
 <meta property="og:image" content="https://michaelnocito.github.io/keygarden/icon-192.png" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://michaelnocito.github.io/keygarden/" />
 <meta name="twitter:card" content="summary" />
-<meta name="theme-color" content="#0E7490" />
+<meta name="theme-color" content="#0a7090" />
 <link rel="manifest" href="./manifest.json" />
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
@@ -47,29 +47,30 @@
 <meta name="apple-mobile-web-app-title" content="Keygarden" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <style>
-  /* ── Zinc & Sky design system (canonical: analyst-prep-kit/assets/grain/zinc-sky.css) ──
-     Light theme: cool zinc neutrals + deep-cyan accent. Soft shadows, restrained color.
-     System-ui for chrome; monospace only for code/keys. */
+  /* ── Soft modern look (v04, 2026-12-25): Figtree, white background, flat rounded cards, one
+     deep aqua accent, 3D object pictures. Monospace only for code and keys. */
   *{box-sizing:border-box;}
   body{margin:0;}
   #root{
-    --bg:#F5F7F8;--panel:#ffffff;--line:#E4E7EA;
-    --shadow:0 1px 2px rgba(20,30,50,.06),0 6px 20px rgba(20,30,50,.06);
-    --ink:#09090B;--dim:#52525B;
-    --accent:#0E7490;--accent-d:#155E6E;--accent-bg:#E0F5F9;--accent-bd:#A5E1ED;
+    --bg:#ffffff;--panel:#ffffff;--line:#e3e7ec;
+    --shadow:none;
+    --ink:#203040;--dim:#53616e;
+    --accent:#0a7090;--accent-d:#0a5f78;--accent-bg:#dff3fa;--accent-bd:#a9def0;
     --good:#047857;--good-bg:#ECFDF5;--good-bd:#A7F3D0;
-    --bad:#DC2626;--bad-bg:#FEF2F2;
-    --warm:#B45309;--warm-bg:#FFFBEB;--warm-bd:#FDE68A;
-    --sheet-head:#F1F3F5;
-    --mono:"Consolas",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --bad:#c62828;--bad-bg:#FEF2F2;
+    --warm:#8a5a00;--warm-bg:#fff3dc;--warm-bd:#f3dcae;
+    --sheet-head:#f2f4f6;
+    --grad:linear-gradient(145deg,#dff3fa,#bfe8f5);
+    --go:linear-gradient(135deg,#0b7894,#0a5f78);
+    --mono:"Cousine","Consolas",ui-monospace,SFMono-Regular,Menlo,monospace;
     /* Responsive scaling: small laptop/high-zoom defaults; bumped at 1100px and 1400px breakpoints */
-    --rail-w:220px;
-    --kbd-key:26px;
-    --kbd-font:8px;
-    --kbd-max:460px;
+    --rail-w:240px;
+    --kbd-key:30px;
+    --kbd-font:11px;
+    --kbd-max:520px;
     --bigkey:3.1rem;
     --place-where:.92rem;
-    --place-finger:.72rem;
+    --place-finger:.85rem;
     --name-size:.82rem;
     --sketch-canvas:92px;
     --sketch-w:100px;
@@ -81,10 +82,10 @@
     padding:0;display:block;}
   /* Responsive scaling overrides — use more real estate on bigger displays */
   @media (min-width:1100px){
-    #root{--rail-w:260px;--kbd-key:32px;--kbd-font:10px;--kbd-max:600px;--bigkey:4.4rem;--place-where:1.1rem;--place-finger:.82rem;--name-size:.95rem;--sketch-canvas:130px;--sketch-w:144px;--slot-size:1.7rem;--slot-font:1.05rem;--stage-max:1380px;}
+    #root{--rail-w:260px;--kbd-key:32px;--kbd-font:12px;--kbd-max:600px;--bigkey:4.4rem;--place-where:1.1rem;--place-finger:.9rem;--name-size:.95rem;--sketch-canvas:130px;--sketch-w:144px;--slot-size:1.7rem;--slot-font:1.05rem;--stage-max:1380px;}
   }
   @media (min-width:1400px){
-    #root{--rail-w:300px;--kbd-key:38px;--kbd-font:11px;--kbd-max:760px;--bigkey:5.6rem;--place-where:1.3rem;--place-finger:.92rem;--name-size:1.05rem;--sketch-canvas:172px;--sketch-w:188px;--slot-size:1.95rem;--slot-font:1.2rem;--stage-max:1560px;}
+    #root{--rail-w:300px;--kbd-key:38px;--kbd-font:13px;--kbd-max:760px;--bigkey:5.6rem;--place-where:1.3rem;--place-finger:.92rem;--name-size:1.05rem;--sketch-canvas:172px;--sketch-w:188px;--slot-size:1.95rem;--slot-font:1.2rem;--stage-max:1560px;}
   }
   /* ── Desktop shell: sticky top bar + two-column stage (progress rail + work area) ── */
   .kf-topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:.5rem;padding:.3rem .9rem;background:var(--panel);border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(20,30,50,.03);}
@@ -92,30 +93,30 @@
   .kf-glyph{font-family:var(--mono);color:var(--accent);font-size:.82rem;letter-spacing:-2px;background:linear-gradient(135deg,#E0F5F9,#C7EDF4);padding:.1rem .3rem;border-radius:6px;}
   .kf-brandname{font-weight:700;font-size:.88rem;letter-spacing:-.4px;color:var(--ink);}
   .kf-nav{display:flex;gap:.4rem;margin-left:.8rem;align-items:center;}
-  .kf-nav button{font-family:inherit;font-size:.72rem;font-weight:600;color:var(--dim);background:var(--sheet-head);border:1px solid var(--line);padding:.25rem .7rem;border-radius:999px;cursor:pointer;transition:.18s;}
+  .kf-nav button{font-family:inherit;font-size:.82rem;font-weight:600;color:var(--dim);background:var(--sheet-head);border:1px solid var(--line);padding:.25rem .7rem;border-radius:999px;cursor:pointer;transition:.18s;}
   .kf-nav button:hover{color:var(--accent-d);border-color:var(--accent-bd);}
   .kf-nav button.on{color:#fff;background:var(--accent);border-color:var(--accent);box-shadow:0 2px 8px rgba(14,116,144,.3);}
   .kf-controls{margin-left:auto;display:flex;gap:.4rem;align-items:center;}
   /* PWA install pill — surfaces the browser's install action in a place users actually see */
-  .kf-install{display:inline-flex;align-items:center;gap:.3rem;font-family:inherit;font-size:.7rem;font-weight:700;color:var(--accent-d);background:var(--accent-bg);border:1px solid var(--accent-bd);padding:.25rem .35rem .25rem .6rem;border-radius:999px;cursor:pointer;transition:background .15s,color .15s,transform .12s;user-select:none;}
+  .kf-install{display:inline-flex;align-items:center;gap:.3rem;font-family:inherit;font-size:.82rem;font-weight:700;color:var(--accent-d);background:var(--accent-bg);border:1px solid var(--accent-bd);padding:.25rem .35rem .25rem .6rem;border-radius:999px;cursor:pointer;transition:background .15s,color .15s,transform .12s;user-select:none;}
   .kf-install:hover{background:var(--accent);color:#fff;border-color:var(--accent);transform:translateY(-1px);}
-  .kf-install-arrow{font-size:.78rem;line-height:1;}
+  .kf-install-arrow{font-size:.82rem;line-height:1;}
   .kf-install-label{white-space:nowrap;}
   .kf-install-x{display:inline-flex;align-items:center;justify-content:center;width:1rem;height:1rem;border-radius:50%;color:var(--dim);font-size:.92rem;line-height:1;margin-left:.1rem;transition:background .12s,color .12s;}
   .kf-install:hover .kf-install-x{color:rgba(255,255,255,.85);}
   .kf-install-x:hover{background:rgba(0,0,0,.12);color:var(--ink);}
   .kf-install:hover .kf-install-x:hover{background:rgba(255,255,255,.25);color:#fff;}
   @media (max-width:520px){ .kf-install-label{display:none;} }
-  .kf-mute{width:1.65rem;height:1.65rem;padding:0!important;border-radius:50%!important;font-size:.78rem;font-family:inherit;font-weight:700;color:var(--dim);background:var(--sheet-head);border:1px solid var(--line);cursor:pointer;transition:.18s;}
+  .kf-mute{width:1.65rem;height:1.65rem;padding:0!important;border-radius:50%!important;font-size:.82rem;font-family:inherit;font-weight:700;color:var(--dim);background:var(--sheet-head);border:1px solid var(--line);cursor:pointer;transition:.18s;}
   .kf-mute:hover{color:var(--accent-d);border-color:var(--accent-bd);}
   .kf-mute.on{color:#fff;background:var(--accent);border-color:var(--accent);}
   .kf-mute.off{opacity:.4;text-decoration:line-through;}
-  .kf-stage{max-width:var(--stage-max);margin:.6rem auto;padding:0 .9rem 1.5rem;display:grid;grid-template-columns:var(--rail-w) 1fr;gap:.9rem;align-items:start;}
+  .kf-stage{max-width:var(--stage-max);margin:.6rem auto;padding:0 .9rem 1.5rem;display:grid;grid-template-columns:var(--rail-w) minmax(0,1fr);gap:.9rem;align-items:start;}
   .kf-rail{position:sticky;top:50px;align-self:start;max-height:calc(100vh - 60px);overflow-y:auto;display:flex;flex-direction:column;gap:.4rem;padding-bottom:.4rem;}
   .kf-work{min-width:0;}
   .kf-railcard{background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:.5rem .7rem;}
   @media (max-width:880px){
-    .kf-stage{grid-template-columns:1fr;gap:1rem;margin-top:1rem;}
+    .kf-stage{grid-template-columns:minmax(0,1fr);gap:1rem;margin-top:1rem;}
     .kf-rail{position:static;max-height:none;overflow:visible;order:1;}
     .kf-work{order:2;}
     .kf-nav{margin-left:0;}
@@ -124,16 +125,16 @@
   /* settings as a dropdown panel from the top-right */
   .kf-settings-wrap{position:fixed;inset:0;z-index:30;display:flex;justify-content:flex-end;padding:3.6rem 1.5rem 1rem;background:rgba(20,30,50,.12);}
   .kf-settings{width:100%;max-width:380px;align-self:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px -18px rgba(20,30,50,.45);padding:1.1rem 1.3rem;max-height:82vh;overflow:auto;}
-  .kf-settings label{font-size:.9rem;color:var(--ink);}
+  .kf-settings label{font-size:.90rem;color:var(--ink);}
   .kf-settings label strong{color:var(--accent-d);}
   .kf-settings input[type=range]{width:100%;margin:.7rem 0 .2rem;accent-color:var(--accent);cursor:pointer;}
-  .kf-slabels{display:flex;justify-content:space-between;font-size:.66rem;color:var(--dim);text-transform:uppercase;letter-spacing:.5px;}
+  .kf-slabels{display:flex;justify-content:space-between;font-size:.76rem;color:var(--dim);}
   .kf-settings .kf-dim{margin:.6rem 0 0;}
-  .kf-reset{margin-top:.9rem;font-family:inherit;font-size:.72rem;font-weight:600;color:var(--bad);background:transparent;border:1px solid rgba(220,38,38,.3);padding:.4rem .8rem;border-radius:8px;cursor:pointer;transition:.15s;}
+  .kf-reset{margin-top:.9rem;font-family:inherit;font-size:.82rem;font-weight:600;color:var(--bad);background:transparent;border:1px solid rgba(220,38,38,.3);padding:.4rem .8rem;border-radius:8px;cursor:pointer;transition:.15s;}
   .kf-reset:hover{background:var(--bad-bg);}
   .kf-main{width:100%;}
   .kf-card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.85rem 1.1rem 1rem;box-shadow:var(--shadow);}
-  .kf-eyebrow{font-size:9px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--accent-d);margin:0 0 .25rem;}
+  .kf-eyebrow{font-size:.9rem;font-weight:700;letter-spacing:-.01em;color:var(--accent-d);margin:0 0 .25rem;}
   .kf-celebrate{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:6;}
   .kf-check{border-radius:50%;background:var(--good);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;box-shadow:0 8px 24px -6px rgba(4,120,87,.5);animation:pop .55s cubic-bezier(.2,1.5,.4,1),celebfade .35s ease-out .7s forwards;}
   .kf-check.hi{background:var(--accent);box-shadow:0 8px 30px -4px rgba(14,116,144,.55);}
@@ -148,7 +149,7 @@
   /* Typed history: a clean row of slot-boxes (matches the kf-bigkey guide aesthetic).
      Each keystroke fills the next box with the character — correct = blue, wrong = red. */
   .kf-term{display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:.35rem .6rem;margin:.4rem auto 0;max-width:560px;min-height:2.2rem;box-shadow:inset 0 1px 3px rgba(20,30,50,.04);}
-  .kf-term-label{font-family:inherit;font-size:.66rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--accent-d);margin-right:.4rem;user-select:none;}
+  .kf-term-label{font-family:inherit;font-size:.76rem;font-weight:800;color:var(--accent-d);margin-right:.4rem;user-select:none;}
   .kf-slot{font-family:var(--mono);font-size:var(--slot-font);font-weight:700;line-height:1;width:var(--slot-size);height:var(--slot-size);display:inline-flex;align-items:center;justify-content:center;border-radius:5px;background:var(--accent-bg);color:var(--accent-d);border:1px solid var(--accent-bd);box-shadow:0 1px 0 rgba(14,116,144,.08);animation:slotpop .35s cubic-bezier(.2,1.6,.4,1);position:relative;}
   .kf-slot.bad{background:var(--bad-bg);color:var(--bad);border-color:rgba(220,38,38,.3);}
   .kf-slot::after{content:"";position:absolute;left:50%;top:50%;width:130%;height:130%;border-radius:50%;border:2px solid var(--accent);opacity:0;transform:translate(-50%,-50%) scale(.5);animation:slotring .5s ease-out forwards;}
@@ -157,17 +158,17 @@
   @keyframes slotring{0%{opacity:.55;transform:translate(-50%,-50%) scale(.6);}100%{opacity:0;transform:translate(-50%,-50%) scale(1.7);}}
   .kf-slot-empty{width:var(--slot-size);height:var(--slot-size);border-radius:5px;border:1.5px dashed var(--accent-bd);background:transparent;animation:caret 1.15s ease-in-out infinite;}
   @keyframes caret{0%,100%{opacity:.5;}50%{opacity:.85;}}
-  .kf-newkey{display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--good);border-radius:999px;padding:.15rem .55rem;margin-bottom:.35rem;animation:fade .3s ease;}
+  .kf-newkey{display:inline-block;font-size:.76rem;font-weight:800;color:#fff;background:var(--good);border-radius:999px;padding:.15rem .55rem;margin-bottom:.35rem;animation:fade .3s ease;}
   .kf-fade{animation:fade .4s ease;}
   @keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
-  .kf-dim{color:var(--dim);font-size:.72rem;}
+  .kf-dim{color:var(--dim);font-size:.82rem;}
   .kf-dim code,.kf-focus code{font-family:var(--mono);color:var(--accent-d);background:var(--accent-bg);border:1px solid var(--accent-bd);padding:.05rem .35rem;border-radius:5px;}
   .kf-place{margin:0 auto .35rem;max-width:480px;}
   .kf-place-where{font-size:var(--place-where);line-height:1.25;font-weight:700;color:var(--ink);margin:0;}
   .kf-place-finger{font-size:var(--place-finger);font-weight:600;color:var(--accent-d);margin:.15rem 0 0;letter-spacing:.3px;}
   .kf-focusbar{font-size:.85rem;color:var(--ink);background:var(--warm-bg);border:1px solid var(--warm-bd);border-radius:8px;padding:.35rem .7rem;margin:0 auto .5rem;display:inline-block;}
   .kf-focusbar code{font-family:var(--mono);color:var(--warm);background:#fff;border:1px solid var(--warm-bd);padding:.02rem .3rem;border-radius:5px;margin:0 .08rem;font-size:.95em;}
-  .kf-linkbtn{font-family:inherit;font-size:.78rem;font-weight:600;color:var(--accent-d);background:none;border:0;border-bottom:1px solid var(--accent-bd);cursor:pointer;padding:0 0 1px;margin-left:.4rem;}
+  .kf-linkbtn{font-family:inherit;font-size:.82rem;font-weight:600;color:var(--accent-d);background:none;border:0;border-bottom:1px solid var(--accent-bd);cursor:pointer;padding:0 0 1px;margin-left:.4rem;}
   .kf-linkbtn:hover{color:var(--accent);}
   .kf-bigkey{font-family:var(--mono);position:relative;font-size:var(--bigkey);font-weight:700;line-height:1;margin:.05rem 0 .2rem;color:var(--ink);transition:.12s;display:inline-block;}
   .kf-bigkey.ok{color:var(--good);transform:scale(.92);}
@@ -176,15 +177,15 @@
   .kf-bigkey.miss{color:var(--bad);animation:nudge .18s;}
   @keyframes nudge{0%,100%{transform:none;}25%{transform:translateX(-5px);}75%{transform:translateX(5px);}}
   .kf-name{font-weight:700;font-size:var(--name-size);margin:.05rem 0 0;color:var(--ink);}
-  .kf-finger{color:var(--accent-d);font-size:.7rem;font-weight:600;letter-spacing:.5px;}
-  .kf-hint{margin:.35rem auto 0;color:var(--warm);font-size:.78rem;background:var(--warm-bg);border:1px solid var(--warm-bd);border-left:3px solid var(--warm);border-radius:6px;padding:.3rem .6rem;display:inline-block;animation:fade .25s ease;max-width:520px;}
+  .kf-finger{color:var(--accent-d);font-size:.82rem;font-weight:600;letter-spacing:.5px;}
+  .kf-hint{margin:.35rem auto 0;color:var(--warm);font-size:.82rem;background:var(--warm-bg);border:1px solid var(--warm-bd);border-radius:6px;padding:.3rem .6rem;display:inline-block;animation:fade .25s ease;max-width:520px;}
   /* keystroke counter (drill + snippet) */
-  .kf-counter{font-family:var(--mono);font-size:.62rem;color:var(--dim);letter-spacing:.04em;margin-bottom:.2rem;}
-  .kf-shuffle{font-family:inherit;font-size:.7rem;font-weight:600;color:var(--accent-d);background:var(--accent-bg);border:1px solid var(--accent-bd);border-radius:999px;padding:.25rem .65rem;cursor:pointer;transition:.15s;}
+  .kf-counter{font-family:var(--mono);font-size:.76rem;color:var(--dim);letter-spacing:.04em;margin-bottom:.2rem;}
+  .kf-shuffle{font-family:inherit;font-size:.82rem;font-weight:600;color:var(--accent-d);background:var(--accent-bg);border:1px solid var(--accent-bd);border-radius:999px;padding:.25rem .65rem;cursor:pointer;transition:.15s;}
   .kf-shuffle:hover{background:var(--accent);color:#fff;}
   .kf-counter b{color:var(--ink);}
   /* speech toggle in controls */
-  .kf-mute.speech{font-size:.9rem;}
+  .kf-mute.speech{font-size:.90rem;}
   /* on-screen keyboard diagram */
   .kf-kbd{flex:1 1 auto;min-width:0;max-width:var(--kbd-max);user-select:none;}
   /* keyboard + drawing side-by-side inside the typing card */
@@ -192,10 +193,10 @@
   /* inline LiveSketch — compact, sits next to the keyboard */
   .kf-sketch-row.inline{flex:0 0 auto;flex-direction:column;align-items:center;gap:.25rem;width:var(--sketch-w);}
   .kf-sketch-row.inline .kf-sketch-canvas{width:var(--sketch-canvas);height:var(--sketch-canvas);border-radius:8px;}
-  .kf-sketch-row.inline .kf-sketch-name{font-size:.65rem;margin:.05rem 0 .12rem;text-align:center;line-height:1.1;}
+  .kf-sketch-row.inline .kf-sketch-name{font-size:.76rem;margin:.05rem 0 .12rem;text-align:center;line-height:1.1;}
   .kf-sketch-row.inline .kf-sketch-prog{height:4px;margin-bottom:.1rem;}
   .kf-sketch-row.inline.done{background:var(--good-bg);border:1px solid var(--good-bd);border-radius:8px;padding:.3rem;}
-  .kf-sketch-row.inline .kf-save,.kf-sketch-row.inline .kf-del{font-size:.62rem;padding:.18rem .45rem;}
+  .kf-sketch-row.inline .kf-save,.kf-sketch-row.inline .kf-del{font-size:.76rem;padding:.18rem .45rem;}
   .kf-kbd svg{width:100%;height:auto;display:block;}
   .kf-krow{display:flex;gap:2px;margin-bottom:2px;justify-content:center;}
   .kf-key{font-family:var(--mono);font-size:var(--kbd-font);border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:default;transition:background .12s,transform .12s;line-height:1.05;}
@@ -234,7 +235,7 @@
   .kf-coll-head:hover{background:var(--accent-bg);}
   .kf-coll.open .kf-coll-head{border-bottom:1px solid var(--line);}
   .kf-coll-title{display:flex;align-items:baseline;gap:.45rem;}
-  .kf-coll-sub{font-size:.65rem;color:var(--dim);font-weight:500;}
+  .kf-coll-sub{font-size:.76rem;color:var(--dim);font-weight:500;}
   .kf-coll-chev{font-size:.82rem;color:var(--dim);transition:transform .18s ease;display:inline-block;}
   .kf-coll.open .kf-coll-chev{transform:rotate(180deg);color:var(--accent-d);}
   .kf-coll-body{padding:.45rem .7rem .6rem;animation:fade .25s ease;max-height:240px;overflow-y:auto;}
@@ -242,7 +243,7 @@
   .kf-coll-body::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px;}
   .kf-coll-body::-webkit-scrollbar-thumb:hover{background:var(--dim);}
   .kf-sketch-info{flex:1 1 auto;min-width:0;}
-  .kf-sketch-status{font-size:.62rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-d);margin:0 0 .1rem;}
+  .kf-sketch-status{font-size:.76rem;font-weight:800;color:var(--accent-d);margin:0 0 .1rem;}
   .kf-sketch-name{font-size:.82rem;font-weight:700;color:var(--ink);margin:0 0 .25rem;}
   .kf-sketch-prog{height:5px;border-radius:999px;background:var(--sheet-head);border:1px solid var(--line);overflow:hidden;margin-bottom:.25rem;}
   .kf-sketch-prog i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .28s ease-out;}
@@ -254,8 +255,8 @@
   .kf-snip .pending{color:var(--dim);opacity:.55;}
   .kf-snip .cur{color:#fff;background:var(--accent);border-radius:4px;padding:.05rem .12rem;box-shadow:0 0 0 2px rgba(14,116,144,.25);}
   .kf-tracks{display:flex;gap:.25rem;flex-wrap:wrap;margin-bottom:.4rem;align-items:center;}
-  .kf-tracks-label{font-size:.56rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-right:.15rem;}
-  .kf-tracks button{font-family:inherit;font-size:.62rem;font-weight:600;color:var(--dim);background:var(--sheet-head);border:1px solid var(--line);padding:.15rem .5rem;border-radius:999px;cursor:pointer;transition:.15s;}
+  .kf-tracks-label{font-size:.76rem;font-weight:800;color:var(--dim);margin-right:.15rem;}
+  .kf-tracks button{font-family:inherit;font-size:.76rem;font-weight:600;color:var(--dim);background:var(--sheet-head);border:1px solid var(--line);padding:.15rem .5rem;border-radius:999px;cursor:pointer;transition:.15s;}
   .kf-tracks button:hover{color:var(--accent-d);border-color:var(--accent-bd);}
   .kf-tracks button.on{color:#fff;background:var(--accent);border-color:var(--accent);}
   .kf-card h2{font-weight:700;margin:0 0 1rem;font-size:1.4rem;color:var(--ink);}
@@ -263,16 +264,16 @@
   .kf-focus code{margin-right:.3rem;font-size:1rem;}
   .kf-heat{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:.22rem;}
   .kf-cell{border-radius:6px;padding:.25rem .1rem;text-align:center;border:1px solid var(--line);}
-  .kf-cell-ch{font-family:var(--mono);display:block;font-size:.78rem;font-weight:600;color:var(--ink);}
-  .kf-cell-meta{display:block;font-size:.5rem;color:var(--dim);margin-top:.05rem;}
+  .kf-cell-ch{font-family:var(--mono);display:block;font-size:.82rem;font-weight:600;color:var(--ink);}
+  .kf-cell-meta{display:block;font-size:.76rem;color:var(--dim);margin-top:.05rem;}
   .kf-empty{text-align:center;}
   .kf-empty p{margin:.5rem 0;}
   .kf-empty p:first-child{font-weight:700;font-size:1.25rem;color:var(--ink);}
   .kf-relax{position:fixed;inset:0;background:linear-gradient(180deg,#1b2a44 0%,#243a5e 55%,#33506f 100%);color:#eaf0fb;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:50;cursor:pointer;text-align:center;padding:2rem;animation:fade .5s ease;}
   .kf-relax p{font-weight:700;font-size:2rem;margin:.5rem 0 0;}
   .kf-relax .kf-dim{color:#cdddf5;font-size:1.15rem;line-height:1.5;max-width:420px;margin-top:.6rem;}
-  .kf-relax .kf-skip{position:absolute;bottom:1.4rem;font-size:.72rem;color:#8fa3c4;letter-spacing:.04em;}
-  .kf-bcount{font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9fb6da;margin:0 0 1.1rem;}
+  .kf-relax .kf-skip{position:absolute;bottom:1.4rem;font-size:.82rem;color:#8fa3c4;letter-spacing:.04em;}
+  .kf-bcount{font-size:.82rem;font-weight:700;color:#9fb6da;margin:0 0 1.1rem;}
   .kf-borb{width:130px;height:130px;border-radius:50%;border:2px solid #cfe0ff;background:radial-gradient(circle at 50% 42%,rgba(207,224,255,.4),rgba(207,224,255,.05));box-shadow:0 0 60px rgba(188,208,240,.45);margin-bottom:1.6rem;transform:scale(.55);transition:transform 4s ease-in-out;}
   @media (prefers-reduced-motion:reduce){ .kf-borb{transition:opacity .4s ease!important;transform:scale(.9)!important;} }
 
@@ -282,7 +283,7 @@
   .kf-welcome-head{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;}
   .kf-welcome h2{font-weight:700;font-size:1.45rem;margin:0;color:var(--ink);}
   .kf-welcome-sub{color:var(--dim);font-size:.88rem;margin:.25rem 0 0;}
-  .kf-welcome-x{flex:0 0 auto;font-family:inherit;font-size:.72rem;font-weight:600;color:var(--dim);background:var(--sheet-head);border:1px solid var(--line);border-radius:7px;padding:.3rem .65rem;cursor:pointer;transition:.15s;}
+  .kf-welcome-x{flex:0 0 auto;font-family:inherit;font-size:.82rem;font-weight:600;color:var(--dim);background:var(--sheet-head);border:1px solid var(--line);border-radius:7px;padding:.3rem .65rem;cursor:pointer;transition:.15s;}
   .kf-welcome-x:hover{color:var(--accent-d);border-color:var(--accent-bd);}
   .kf-premise{font-size:.92rem;line-height:1.55;color:#2b3240;margin:1rem 0 1.1rem;}
   .kf-premise b{color:var(--accent-d);}
@@ -290,7 +291,7 @@
   .kf-feat{display:flex;gap:.8rem;align-items:flex-start;background:var(--sheet-head);border:1px solid var(--line);border-radius:11px;padding:.7rem .85rem;}
   .kf-feat-ic{flex:0 0 auto;width:2rem;height:2rem;border-radius:8px;display:grid;place-items:center;font-family:var(--mono);font-size:1rem;font-weight:700;background:var(--accent-bg);color:var(--accent-d);border:1px solid var(--accent-bd);}
   .kf-feat-b{flex:1 1 auto;min-width:0;}
-  .kf-feat-b h4{margin:0 0 .15rem;font-size:.92rem;font-weight:700;color:var(--ink);}
+  .kf-feat-b h3{margin:0 0 .15rem;font-size:.92rem;font-weight:700;color:var(--ink);}
   .kf-feat-step{font-weight:700;color:var(--accent-d);}
   .kf-feat-b p{margin:0;font-size:.82rem;line-height:1.45;color:#41505f;}
   .kf-welcome-cta{display:flex;align-items:center;gap:.95rem;flex-wrap:wrap;}
@@ -311,17 +312,17 @@
   .kf-live{display:flex;align-items:center;gap:1rem;width:100%;margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:.8rem 1rem;animation:fade .4s ease;}
   .kf-live-paper{flex:0 0 auto;width:118px;height:94px;background:linear-gradient(160deg,#f4f3ef,#e7e8ea);border:1px solid var(--line);border-radius:10px;overflow:hidden;}
   .kf-live-meta{flex:1 1 auto;min-width:0;}
-  .kf-live-eyebrow{font-size:.64rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-d);margin:0 0 .15rem;}
+  .kf-live-eyebrow{font-size:.76rem;font-weight:800;color:var(--accent-d);margin:0 0 .15rem;}
   .kf-live-title{font-weight:700;font-size:.95rem;color:var(--ink);margin:0 0 .4rem;}
   .kf-live-bar{height:6px;border-radius:999px;background:var(--sheet-head);border:1px solid var(--line);overflow:hidden;}
   .kf-live-bar i{display:block;height:100%;background:linear-gradient(90deg,#9aa0a6,#46443f);border-radius:999px;transition:width .8s ease;}
-  .kf-live-note{font-size:.74rem;color:var(--dim);margin:.4rem 0 0;}
+  .kf-live-note{font-size:.82rem;color:var(--dim);margin:.4rem 0 0;}
   .kf-live-note b{color:var(--ink);}
 
   /* Progress: returning-streak banner + finished-sketch collection */
   .kf-streak{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;background:var(--accent-bg);border:1px solid var(--accent-bd);border-radius:9px;padding:.35rem .6rem;margin:0;}
   .kf-streak-num{font-size:1.05rem;font-weight:800;color:var(--accent-d);line-height:1;}
-  .kf-streak-txt{flex:1 1 140px;font-size:.7rem;color:#2b3240;line-height:1.35;}
+  .kf-streak-txt{flex:1 1 140px;font-size:.82rem;color:#2b3240;line-height:1.35;}
   .kf-streak-txt b{color:var(--accent-d);}
   .kf-collection-label{margin:1.5rem 0 .6rem;}
   .kf-collection{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:.25rem;}
@@ -332,18 +333,18 @@
   .kf-report{background:var(--sheet-head);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem 1rem;margin:0 0 1.2rem;}
   .kf-missed{display:flex;flex-direction:column;gap:.25rem;margin:.05rem 0 .45rem;}
   .kf-missed-row{display:flex;align-items:center;gap:.35rem;}
-  .kf-missed-ch{font-family:var(--mono);font-size:.75rem;font-weight:700;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:4px;width:1.2rem;text-align:center;padding:.03rem 0;flex:0 0 auto;}
+  .kf-missed-ch{font-family:var(--mono);font-size:.82rem;font-weight:700;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:4px;width:1.2rem;text-align:center;padding:.03rem 0;flex:0 0 auto;}
   .kf-missed-bar{flex:1 1 auto;height:6px;border-radius:999px;background:#fff;border:1px solid var(--line);overflow:hidden;}
   .kf-missed-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#e0a45b,var(--bad));transition:width .8s ease;}
-  .kf-missed-pct{flex:0 0 auto;width:2rem;text-align:right;font-size:.66rem;font-weight:700;color:var(--bad);}
-  .kf-drillthese{font-family:inherit;font-size:.7rem;font-weight:700;color:#fff;background:var(--accent);border:0;border-radius:7px;padding:.3rem .7rem;cursor:pointer;box-shadow:0 2px 6px rgba(14,116,144,.25);transition:.15s;}
+  .kf-missed-pct{flex:0 0 auto;width:2rem;text-align:right;font-size:.76rem;font-weight:700;color:var(--bad);}
+  .kf-drillthese{font-family:inherit;font-size:.82rem;font-weight:700;color:#fff;background:var(--accent);border:0;border-radius:7px;padding:.3rem .7rem;cursor:pointer;box-shadow:0 2px 6px rgba(14,116,144,.25);transition:.15s;}
   .kf-drillthese:hover{background:var(--accent-d);}
   .kf-drillthese code{font-family:var(--mono);background:rgba(255,255,255,.22);border-radius:4px;padding:.02rem .28rem;margin:0 .08rem;font-size:.92em;}
 
   /* art-style picker (in settings) + the save/delete moment when a sketch finishes */
   .kf-live.done{border-color:var(--good-bd);background:var(--good-bg);}
   .kf-save-row{display:flex;gap:.5rem;margin-top:.5rem;}
-  .kf-save,.kf-del{font-family:inherit;font-size:.78rem;font-weight:700;border-radius:8px;padding:.4rem 1rem;cursor:pointer;border:1px solid transparent;transition:.15s;}
+  .kf-save,.kf-del{font-family:inherit;font-size:.82rem;font-weight:700;border-radius:8px;padding:.4rem 1rem;cursor:pointer;border:1px solid transparent;transition:.15s;}
   .kf-save{background:var(--good);color:#fff;box-shadow:0 2px 8px rgba(4,120,87,.25);}
   .kf-save:hover{filter:brightness(1.06);}
   .kf-del{background:#fff;color:var(--bad);border-color:rgba(220,38,38,.3);}
@@ -358,7 +359,7 @@
   .kf-garden-prog-wrap{display:flex;align-items:center;gap:.5rem;margin:.5rem 0 .15rem;}
   .kf-garden-progbar{flex:1 1 auto;height:6px;border-radius:999px;background:var(--sheet-head);border:1px solid var(--line);overflow:hidden;}
   .kf-garden-progbar i{display:block;height:100%;background:linear-gradient(90deg,var(--good),#5aaf44);border-radius:999px;transition:width 1.2s ease;}
-  .kf-garden-next-label{font-size:.72rem;font-weight:600;color:var(--good);white-space:nowrap;}
+  .kf-garden-next-label{font-size:.82rem;font-weight:600;color:var(--good);white-space:nowrap;}
   .kf-garden-empty{text-align:center;padding:1.2rem .5rem 0;color:var(--dim);font-size:.85rem;}
   .kf-garden-ladder{display:flex;flex-direction:column;gap:.22rem;margin:.5rem 0 0;}
   .kf-ladder-step{display:flex;align-items:flex-start;gap:.45rem;padding:.28rem .5rem;border-radius:8px;}
@@ -366,8 +367,8 @@
   .kf-ladder-step.next{background:var(--accent-bg);border:1px dashed var(--accent-bd);}
   .kf-ladder-step.locked{opacity:.35;background:var(--sheet-head);border:1px solid transparent;}
   .kf-ladder-ic{flex:0 0 1.1rem;font-size:.88rem;text-align:center;line-height:1.4;}
-  .kf-ladder-name{font-weight:700;font-size:.78rem;color:var(--ink);}
-  .kf-ladder-fact{font-size:.67rem;color:var(--dim);margin:.05rem 0 0;line-height:1.4;font-style:italic;}
+  .kf-ladder-name{font-weight:700;font-size:.82rem;color:var(--ink);}
+  .kf-ladder-fact{font-size:.76rem;color:var(--dim);margin:.05rem 0 0;line-height:1.4;font-style:italic;}
   /* Today's visitors — daily surprise sightings from the unlocked habitat pools */
   .kf-visit-card{margin:.7rem 0;padding:.7rem .8rem;border-radius:11px;background:var(--accent-bg);border:1px solid var(--accent-bd);}
   .kf-visit-empty{background:var(--sheet-head);border:1px solid var(--line);}
@@ -375,15 +376,15 @@
   .kf-visit-chip{position:relative;display:flex;align-items:flex-start;gap:.55rem;padding:.45rem .6rem;border-radius:9px;background:var(--panel);border:1px solid var(--line);animation:fade .4s ease;}
   .kf-visit-chip.rarity-uncommon{border-color:#c9a94a;background:linear-gradient(180deg,#fffdf6,var(--panel));}
   .kf-visit-chip.rarity-rare{border-color:#a855f7;background:linear-gradient(180deg,#faf5ff,var(--panel));box-shadow:0 0 0 1px rgba(168,85,247,.15);}
-  .kf-visit-new{position:absolute;top:-7px;right:-6px;background:var(--accent);color:#fff;font-size:.58rem;font-weight:800;letter-spacing:.04em;padding:.12rem .38rem;border-radius:999px;box-shadow:0 2px 6px rgba(14,116,144,.4);animation:newpop .5s cubic-bezier(.2,1.6,.4,1);}
+  .kf-visit-new{position:absolute;top:-7px;right:-6px;background:var(--accent);color:#fff;font-size:.76rem;font-weight:800;letter-spacing:.04em;padding:.12rem .38rem;border-radius:999px;box-shadow:0 2px 6px rgba(14,116,144,.4);animation:newpop .5s cubic-bezier(.2,1.6,.4,1);}
   .kf-visit-emoji{font-size:1.3rem;line-height:1.3;}
   .kf-visit-name{font-weight:700;font-size:.82rem;color:var(--ink);text-transform:capitalize;display:flex;align-items:center;gap:.4rem;}
-  .kf-visit-fact{font-size:.7rem;color:var(--dim);line-height:1.4;margin-top:.1rem;}
-  .kf-rarity-tag{font-size:.58rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--dim);background:var(--sheet-head);border:1px solid var(--line);border-radius:999px;padding:.05rem .4rem;}
+  .kf-visit-fact{font-size:.82rem;color:var(--dim);line-height:1.4;margin-top:.1rem;}
+  .kf-rarity-tag{font-size:.76rem;font-weight:700;color:var(--dim);background:var(--sheet-head);border:1px solid var(--line);border-radius:999px;padding:.05rem .4rem;}
   .rarity-uncommon .kf-rarity-tag{color:#8a6d1f;border-color:#c9a94a;background:#fffdf6;}
   .rarity-rare .kf-rarity-tag{color:#7c3aed;border-color:#a855f7;background:#faf5ff;}
   @keyframes newpop{0%{transform:scale(0);}60%{transform:scale(1.25);}100%{transform:scale(1);}}
-  /* Field Journal — a Pokédex-style collection grid of every visitor species */
+  /* Field Journal — a collection grid of every visitor species */
   .kf-journal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:.5rem;}
   .kf-journal-entry{text-align:center;padding:.55rem .4rem;border-radius:9px;background:var(--sheet-head);border:1px solid var(--line);opacity:.55;cursor:default;transition:.12s;}
   .kf-journal-entry.found{opacity:1;background:var(--panel);cursor:pointer;}
@@ -392,15 +393,15 @@
   .kf-journal-entry.found.rarity-uncommon{border-color:#c9a94a;}
   .kf-journal-entry.found.rarity-rare{border-color:#a855f7;}
   .kf-journal-emoji{display:block;font-size:1.4rem;margin-bottom:.15rem;}
-  .kf-journal-name{font-size:.66rem;font-weight:700;color:var(--ink);text-transform:capitalize;line-height:1.25;}
-  .kf-journal-fact{font-size:.6rem;color:var(--dim);margin-top:.2rem;line-height:1.3;}
-  .kf-journal-hint{font-size:.58rem;color:var(--dim);margin-top:.2rem;line-height:1.25;opacity:.85;}
+  .kf-journal-name{font-size:.76rem;font-weight:700;color:var(--ink);text-transform:capitalize;line-height:1.25;}
+  .kf-journal-fact{font-size:.76rem;color:var(--dim);margin-top:.2rem;line-height:1.3;}
+  .kf-journal-hint{font-size:.76rem;color:var(--dim);margin-top:.2rem;line-height:1.25;opacity:.85;}
   @media (max-width:420px){ .kf-journal-grid{grid-template-columns:repeat(auto-fill,minmax(84px,1fr));} }
   /* Unlock toast (bottom-right, auto-dismisses) */
-  .kf-unlock-toast{position:fixed;bottom:1.5rem;right:1.5rem;z-index:60;background:var(--panel);border:1px solid var(--good-bd);border-left:4px solid var(--good);border-radius:12px;box-shadow:0 8px 28px -8px rgba(4,120,87,.3);padding:.6rem .85rem .55rem;max-width:270px;cursor:pointer;animation:fade .4s ease;}
+  .kf-unlock-toast{position:fixed;bottom:1.5rem;right:1.5rem;z-index:60;background:var(--panel);border:1px solid var(--good-bd);border-radius:12px;box-shadow:0 8px 28px -8px rgba(4,120,87,.3);padding:.6rem .85rem .55rem;max-width:270px;cursor:pointer;animation:fade .4s ease;}
   .kf-unlock-head{font-weight:700;font-size:.82rem;color:var(--good);margin:0 0 .12rem;}
-  .kf-unlock-body{font-size:.76rem;color:var(--ink);margin:0 0 .12rem;}
-  .kf-unlock-fact{font-size:.66rem;color:var(--dim);margin:0;line-height:1.4;font-style:italic;}
+  .kf-unlock-body{font-size:.82rem;color:var(--ink);margin:0 0 .12rem;}
+  .kf-unlock-fact{font-size:.76rem;color:var(--dim);margin:0;line-height:1.4;font-style:italic;}
   /* Wildlife CSS animations — subtle motion only */
   @keyframes beefloat{0%,100%{transform:translate(0,0);}33%{transform:translate(5px,-4px);}66%{transform:translate(-3px,2px);}}
   @keyframes flutter{0%,100%{transform:scaleX(1);}50%{transform:scaleX(.2)scaleY(1.1);}}
@@ -420,31 +421,31 @@
   }
 
   /* ── Field pill in topbar (click to re-open the field picker) ── */
-  .kf-field-pill{display:inline-flex;align-items:center;gap:.25rem;margin-left:.55rem;font-size:.66rem;font-weight:700;color:var(--accent-d);background:var(--accent-bg);border:1px solid var(--accent-bd);border-radius:999px;padding:.14rem .35rem .14rem .58rem;cursor:pointer;transition:.15s;user-select:none;white-space:nowrap;}
+  .kf-field-pill{display:inline-flex;align-items:center;gap:.25rem;margin-left:.55rem;font-size:.76rem;font-weight:700;color:var(--accent-d);background:var(--accent-bg);border:1px solid var(--accent-bd);border-radius:999px;padding:.14rem .35rem .14rem .58rem;cursor:pointer;transition:.15s;user-select:none;white-space:nowrap;}
   .kf-field-pill:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
-  .kf-field-pill-caret{font-size:.78rem;line-height:1;opacity:.7;}
+  .kf-field-pill-caret{font-size:.82rem;line-height:1;opacity:.7;}
   /* Picker "Cancel" link when there's already a chosen field */
-  .kf-picker-back{display:inline-flex;align-items:center;gap:.3rem;font-family:inherit;font-size:.78rem;font-weight:600;color:var(--dim);background:transparent;border:1px solid var(--line);border-radius:8px;padding:.32rem .7rem;cursor:pointer;margin-bottom:.85rem;transition:.15s;}
+  .kf-picker-back{display:inline-flex;align-items:center;gap:.3rem;font-family:inherit;font-size:.82rem;font-weight:600;color:var(--dim);background:transparent;border:1px solid var(--line);border-radius:8px;padding:.32rem .7rem;cursor:pointer;margin-bottom:.85rem;transition:.15s;}
   .kf-picker-back:hover{color:var(--accent-d);border-color:var(--accent-bd);background:var(--accent-bg);}
   .kf-pickbtn.current{border-color:var(--good)!important;background:var(--good-bg)!important;}
-  .kf-pickbtn.current::before{content:"✓ Currently active";display:block;font-size:.6rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--good);margin-bottom:.35rem;}
+  .kf-pickbtn.current::before{content:"Your field now";display:block;font-size:.76rem;font-weight:800;color:var(--good);margin-bottom:.35rem;}
   /* ── First-run field picker grid ── */
   .kf-pickergrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem;}
   .kf-pickbtn{display:flex;flex-direction:column;align-items:flex-start;text-align:left;font-family:inherit;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:.9rem 1rem .8rem;cursor:pointer;transition:.15s;box-shadow:var(--shadow);min-height:96px;}
   .kf-pickbtn:hover{border-color:var(--accent-bd);background:var(--accent-bg);transform:translateY(-2px);box-shadow:0 6px 16px -4px rgba(14,116,144,.18);}
   .kf-pickbtn-label{font-weight:700;font-size:.98rem;color:var(--ink);margin:0 0 .15rem;}
-  .kf-pickbtn-blurb{font-size:.72rem;color:var(--dim);line-height:1.4;margin:0 0 .45rem;}
-  .kf-pickbtn-syms{font-family:var(--mono);font-size:.78rem;font-weight:700;color:var(--accent-d);letter-spacing:.18em;margin-top:auto;}
+  .kf-pickbtn-blurb{font-size:.82rem;color:var(--dim);line-height:1.4;margin:0 0 .45rem;}
+  .kf-pickbtn-syms{font-family:var(--mono);font-size:.82rem;font-weight:700;color:var(--accent-d);letter-spacing:.18em;margin-top:auto;}
   /* ── Skill-tier badge (top of progress rail) — calm, no failure framing ── */
   .kf-tier-badge{background:linear-gradient(135deg,#E0F5F9,#C7EDF4);border:1px solid var(--accent-bd);border-radius:10px;padding:.5rem .7rem;box-shadow:var(--shadow);}
   .kf-tier-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;}
-  .kf-tier-eyebrow{font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-d);}
+  .kf-tier-eyebrow{font-size:.76rem;font-weight:800;color:var(--accent-d);}
   .kf-tier-num{font-family:var(--mono);font-size:.92rem;font-weight:800;color:#fff;background:var(--accent);border-radius:5px;padding:.05rem .35rem;letter-spacing:.04em;}
   .kf-tier-name{font-weight:700;font-size:.92rem;color:var(--ink);margin:.18rem 0 .12rem;}
-  .kf-tier-meta{font-size:.66rem;color:var(--dim);margin-bottom:.3rem;}
+  .kf-tier-meta{font-size:.76rem;color:var(--dim);margin-bottom:.3rem;}
   .kf-tier-bar{height:5px;border-radius:999px;background:#fff;border:1px solid var(--accent-bd);overflow:hidden;}
   .kf-tier-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#38BDF8);border-radius:999px;transition:width 1s ease;}
-  .kf-tier-next{font-size:.62rem;color:var(--dim);margin-top:.22rem;}
+  .kf-tier-next{font-size:.76rem;color:var(--dim);margin-top:.22rem;}
   .kf-tier-next b{color:var(--accent-d);font-weight:700;}
   /* ── Difficulty picker + auto-advance toggle inside settings ── */
   .kf-diffgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.3rem;margin-top:.3rem;}
@@ -452,8 +453,8 @@
   .kf-diffbtn:hover{background:var(--accent-bg);border-color:var(--accent-bd);}
   .kf-diffbtn.on{background:var(--accent);border-color:var(--accent);box-shadow:0 2px 6px rgba(14,116,144,.25);}
   .kf-diffbtn.on .kf-diffbtn-label,.kf-diffbtn.on .kf-diffbtn-blurb{color:#fff;}
-  .kf-diffbtn-label{font-weight:700;font-size:.72rem;color:var(--ink);}
-  .kf-diffbtn-blurb{font-size:.58rem;color:var(--dim);text-align:center;line-height:1.2;}
+  .kf-diffbtn-label{font-weight:700;font-size:.82rem;color:var(--ink);}
+  .kf-diffbtn-blurb{font-size:.76rem;color:var(--dim);text-align:center;line-height:1.2;}
   /* ── Field switcher inside settings ── */
   .kf-fieldgrid{display:grid;grid-template-columns:1fr;gap:.3rem;margin-top:.35rem;}
   .kf-fieldbtn{display:flex;flex-direction:column;align-items:flex-start;text-align:left;font-family:inherit;background:var(--sheet-head);border:1px solid var(--line);border-radius:9px;padding:.5rem .7rem;cursor:pointer;transition:.12s;}
@@ -461,15 +462,15 @@
   .kf-fieldbtn.on{background:var(--accent);border-color:var(--accent);box-shadow:0 2px 8px rgba(14,116,144,.25);}
   .kf-fieldbtn.on .kf-fieldbtn-label,.kf-fieldbtn.on .kf-fieldbtn-blurb{color:#fff;}
   .kf-fieldbtn-label{font-weight:700;font-size:.82rem;color:var(--ink);}
-  .kf-fieldbtn-blurb{font-size:.66rem;color:var(--dim);margin-top:.1rem;}
+  .kf-fieldbtn-blurb{font-size:.76rem;color:var(--dim);margin-top:.1rem;}
   /* ── Footer: kit links + portfolio ── */
   .kf-footer{max-width:var(--stage-max);margin:0 auto;padding:.6rem .9rem 1.2rem;text-align:center;}
-  .kf-footer-link{font-size:.72rem;font-weight:600;color:var(--dim);text-decoration:none;border-bottom:1px solid transparent;transition:.15s;}
+  .kf-footer-link{font-size:.82rem;font-weight:600;color:var(--dim);text-decoration:none;border-bottom:1px solid transparent;transition:.15s;}
   .kf-footer-link:hover{color:var(--accent-d);border-bottom-color:var(--accent-bd);}
   .kf-footer-kits{margin-bottom:.65rem;}
-  .kf-footer-kits-label{display:block;font-size:.63rem;font-weight:600;color:var(--dim);margin-bottom:.38rem;letter-spacing:.04em;text-transform:uppercase;}
+  .kf-footer-kits-label{display:block;font-size:.76rem;font-weight:600;color:var(--dim);margin-bottom:.38rem;}
   .kf-footer-kits-row{display:flex;justify-content:center;flex-wrap:wrap;gap:.3rem .45rem;}
-  .kf-footer-kit{font-size:.7rem;font-weight:600;color:var(--accent-d);text-decoration:none;padding:.18rem .52rem;border-radius:5px;border:1px solid var(--accent-bd);background:var(--accent-bg);transition:.15s;}
+  .kf-footer-kit{font-size:.82rem;font-weight:600;color:var(--accent-d);text-decoration:none;padding:.18rem .52rem;border-radius:5px;border:1px solid var(--accent-bd);background:var(--accent-bg);transition:.15s;}
   .kf-footer-kit:hover{background:var(--accent-d);color:#fff;border-color:var(--accent-d);}
   .kf-footer-kit-hub{color:var(--dim);border-color:var(--line);background:transparent;margin-left:.2rem;}
   .kf-footer-kit-hub:hover{color:var(--accent-d);border-color:var(--accent-bd);background:var(--accent-bg);}
@@ -507,6 +508,105 @@
     .kf-welcome-x,.kf-start,.kf-field-pill,.kf-fieldbtn{min-height:44px}
     .kf-footer-kit,.kf-footer-link{display:inline-flex;align-items:center;min-height:44px}
     .kf-sitenav{max-width:560px;margin:0 auto;text-align:left}
+
+  /* ── Look v04 (2026-12-25) ── */
+  html{scroll-padding-top:120px}
+  #root{font-size:16px}
+  #root h2{font-size:1.45rem;line-height:1.15;margin:0 0 .5rem}
+  #root .kf-h3,#root .kf-settings-h{font-size:1rem;font-weight:700;margin:0 0 .4rem;color:var(--ink)}
+  #root .kf-settings-h{margin-top:1rem}
+  .kf-pic{flex:none;display:block}
+  .kf-pic.dimmed{filter:grayscale(1);opacity:.45}
+  .kf-tile{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:16px;background:var(--grad);margin-bottom:.5rem}
+  .kf-tile.lg{width:104px;height:104px;border-radius:28px;margin-bottom:1rem}
+  #root h1.kf-brandname{font-size:1.2rem;color:var(--accent-d)}
+  .kf-topbar{padding:.35rem 1rem;box-shadow:none}
+  .kf-rail{top:112px;max-height:calc(100vh - 124px);gap:.6rem}
+  .kf-nav button,.kf-tracks button{font-size:.88rem;padding:.25rem .9rem}
+  .kf-mute{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:var(--panel)}
+  .kf-mute.on{background:var(--accent-bg);border-color:var(--accent)}
+  .kf-mute.off{opacity:1;text-decoration:none}
+  .kf-mute.off .kf-pic{filter:grayscale(1);opacity:.5}
+  .kf-field-pill{font-family:inherit;font-size:.82rem;padding:.14rem .7rem}
+  .kf-install{padding:0;gap:0;font-size:.88rem;cursor:default}
+  .kf-install:hover{transform:none;background:var(--accent-bg);color:var(--accent-d);border-color:var(--accent-bd)}
+  .kf-install button{font:inherit;color:inherit;background:none;border:0;min-height:44px;cursor:pointer;border-radius:999px}
+  .kf-install-go{padding:0 .3rem 0 .9rem}
+  .kf-install .kf-install-x,.kf-install:hover .kf-install-x{width:40px;height:44px;margin:0;color:inherit;font-size:1.1rem}
+  .kf-nav button.on,.kf-tracks button.on,.kf-start,.kf-drillthese,.kf-save,.kf-fieldbtn.on,.kf-diffbtn.on{background:var(--go);border-color:transparent;color:#fff;box-shadow:none}
+  .kf-start{border-radius:999px;padding:.7rem 1.6rem;font-size:1rem}
+  .kf-start:hover,.kf-drillthese:hover{background:var(--accent-d)}
+  .kf-tracks button,.kf-shuffle,.kf-save,.kf-del,.kf-drillthese,.kf-linkbtn,.kf-picker-back,.kf-reset,.kf-coll-head,.kf-diffbtn{min-height:44px}
+  .kf-shuffle,.kf-drillthese,.kf-save,.kf-del,.kf-picker-back,.kf-reset,.kf-welcome-x{border-radius:999px;padding-left:1rem;padding-right:1rem;font-size:.88rem}
+  .kf-toggle{min-height:44px}
+  .kf-toggle input{width:1.25rem;height:1.25rem}
+  .kf-tracks{gap:.35rem}
+  .kf-sketch-row.inline .kf-save,.kf-sketch-row.inline .kf-del{padding:.2rem .7rem}
+  .kf-save-row{flex-wrap:wrap;justify-content:center}
+  .kf-tier-badge{background:var(--accent-bg);border-radius:20px;padding:.8rem .95rem}
+  .kf-tier-bar i,.kf-garden-progbar i{background:var(--accent)}
+  .kf-streak{border-radius:20px;padding:.7rem .95rem}
+  .kf-streak-num{font-size:1.5rem}
+  .kf-coll-head{padding:.4rem .95rem}
+  .kf-coll-body{padding:.6rem .95rem .9rem}
+  .kf-card{padding:1.25rem 1.4rem 1.4rem}
+  .kf-garden-svg{border-radius:18px;box-shadow:none}
+  .kf-hint{border-radius:12px;padding:.5rem .9rem;font-size:.95rem}
+  .kf-snip{font-size:1.25rem}
+  .kf-snip .pending{color:#5a6b7a;opacity:1}
+  .kf-snip .cur{box-shadow:0 0 0 2px rgba(10,112,144,.25)}
+  .kf-key .kf-shifted{opacity:1}
+  .kf-key.target{box-shadow:none}
+  .kf-pickbtn{padding:1.1rem 1.1rem 1rem;border-radius:20px}
+  .kf-pickbtn-label{font-size:1.1rem;letter-spacing:-.01em}
+  .kf-pickbtn-blurb{font-size:.92rem}
+  .kf-pickbtn-syms{font-size:.95rem;letter-spacing:.1em}
+  .kf-feat{align-items:center}
+  .kf-feat-b h3{font-size:1.02rem}
+  .kf-feat-b p,.kf-premise{font-size:.95rem;line-height:1.5}
+  #root .kf-feat:nth-child(7) .kf-feat-ic{background-image:url(assets/art/leaf_fluttering_in_wind_3d_v01.webp),linear-gradient(145deg,#dff3fa,#bfe8f5)!important}
+  .kf-settings{border-radius:24px;box-shadow:none}
+  .kf-settings-head{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+  .kf-settings-head h2{margin:0}
+  .kf-settings .kf-dim{font-size:.9rem;line-height:1.45}
+  .kf-ladder-step{align-items:center;gap:.8rem;padding:.6rem .8rem;border-radius:16px}
+  .kf-ladder-step.locked{opacity:1;background:var(--sheet-head)}
+  .kf-ladder-step.locked .kf-ladder-name{color:var(--dim)}
+  .kf-ladder-name{font-size:1rem}
+  .kf-ladder-fact,.kf-visit-fact{font-size:.9rem;font-style:normal}
+  .kf-garden-ladder{gap:.5rem}
+  .kf-visit-card{border-radius:20px;padding:1rem}
+  .kf-visit-chip{align-items:center;gap:.8rem;border-radius:16px;padding:.7rem .9rem}
+  .kf-visit-name{font-size:1rem;text-transform:none}
+  .kf-journal-name{font-size:.92rem;text-transform:none}
+  .kf-journal-fact,.kf-journal-hint{font-size:.82rem;opacity:1}
+  .kf-journal-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .kf-journal-entry{opacity:1;border-radius:16px;padding:.8rem .6rem}
+  .kf-journal-entry .kf-pic{margin:0 auto .35rem}
+  .kf-garden-wrap .kf-coll-body{max-height:none}
+  .kf-unlock-toast{border-radius:20px;box-shadow:none;max-width:320px;padding:.9rem 1.1rem}
+  .kf-unlock-head{display:flex;align-items:center;gap:.6rem;font-size:1rem}
+  .kf-unlock-body,.kf-unlock-fact{font-size:.9rem;font-style:normal}
+  .kf-relax .kf-skip{font-family:inherit;color:#eaf0fb;background:none;border:1px solid rgba(234,240,251,.5);border-radius:999px;min-height:44px;padding:0 1.2rem;font-size:.95rem;cursor:pointer}
+  .kf-bcount{color:#eaf0fb;font-size:1rem}
+  .kf-touch{max-width:560px;margin:0 auto;padding:2.2rem 1.2rem 1rem;text-align:center}
+  .kf-touch p{margin:0 auto .8rem;max-width:36ch}
+  .kf-touch .kf-dim{font-size:.95rem}
+  #root .kf-footer-kits-label{font-size:1.05rem;color:var(--ink);margin:.8rem 0 .5rem}
+  .kf-footer-kit{font-size:.95rem;border-radius:999px;padding:.18rem 1rem}
+  :focus-visible{outline:3px solid #1aa3c7;outline-offset:2px}
+  @media (max-width:880px){.kf-rail{max-height:none}}
+  @media (max-width:560px){
+    .kf-topbar{position:static}
+    html{scroll-padding-top:16px}
+    .kf-stage{padding:0 .7rem 1rem}
+    .kf-card{padding:1rem .9rem 1.1rem}
+    .kf-welcome-backdrop{padding:.8rem .6rem}
+    .kf-welcome{padding:1.1rem 1rem 1.2rem}
+    .kf-settings-wrap{padding:.8rem .6rem}
+    .kf-settings{max-width:none}
+    .kf-visit-fact,.kf-journal-fact{overflow-wrap:anywhere}
+  }
 </style>
 
 
@@ -575,35 +675,35 @@ const { useState, useEffect, useRef, useCallback, useMemo } = React;
 /* ── Data: master symbol DB + per-field templates ──
    Each field swaps which symbols + snippets are practiced. Everything else is shared. */
 const SYMBOL_DB = {
-  "=": { name:"equals",       finger:"right pinky",          where:"Top row, far right — just left of Backspace",                physKey:"=",  shift:false },
+  "=": { name:"equals",       finger:"right pinky",          where:"Top number row, just left of Backspace",                physKey:"=",  shift:false },
   ";": { name:"semicolon",    finger:"right pinky",          where:"Home row, just right of L",                                  physKey:";",  shift:false },
-  "[": { name:"left bracket", finger:"right pinky",          where:"Top-letter row, two keys right of P",                        physKey:"[",  shift:false },
-  "]": { name:"right bracket",finger:"right pinky",          where:"Top-letter row, three keys right of P",                      physKey:"]",  shift:false },
-  ":": { name:"colon",        finger:"right pinky + Shift",  where:"Home row, right of L — with Shift",                          physKey:";",  shift:true  },
-  "_": { name:"underscore",   finger:"right pinky + Shift",  where:"Top number row, right of the 0 — with Shift",                physKey:"-",  shift:true  },
-  '"': { name:"double quote", finger:"right pinky + Shift",  where:"Home row, right of the ; key — with Shift",                  physKey:"'",  shift:true  },
+  "[": { name:"left bracket", finger:"right pinky",          where:"Top-letter row, just right of P",                        physKey:"[",  shift:false },
+  "]": { name:"right bracket",finger:"right pinky",          where:"Top-letter row, two keys right of P",                      physKey:"]",  shift:false },
+  ":": { name:"colon",        finger:"right pinky + Shift",  where:"Home row, right of L, with Shift",                          physKey:";",  shift:true  },
+  "_": { name:"underscore",   finger:"right pinky + Shift",  where:"Top number row, right of the 0, with Shift",                physKey:"-",  shift:true  },
+  '"': { name:"double quote", finger:"right pinky + Shift",  where:"Home row, right of the ; key, with Shift",                  physKey:"'",  shift:true  },
   "'": { name:"apostrophe",   finger:"right pinky",          where:"Home row, right of the ; key",                               physKey:"'",  shift:false },
-  "(": { name:"left paren",   finger:"right ring + Shift",   where:"Top number row, above the 9 — with Shift",                   physKey:"9",  shift:true  },
-  ")": { name:"right paren",  finger:"right pinky + Shift",  where:"Top number row, above the 0 — with Shift",                   physKey:"0",  shift:true  },
-  "{": { name:"left brace",   finger:"right pinky + Shift",  where:"Right of P — with Shift",                                    physKey:"[",  shift:true  },
-  "}": { name:"right brace",  finger:"right pinky + Shift",  where:"Two keys right of P — with Shift",                           physKey:"]",  shift:true  },
-  "*": { name:"asterisk",     finger:"right middle + Shift", where:"Top number row, above the 8 — with Shift",                   physKey:"8",  shift:true  },
-  "<": { name:"less than",    finger:"right middle + Shift", where:"Bottom row, just right of M — with Shift",                   physKey:",",  shift:true  },
-  ">": { name:"greater than", finger:"right ring + Shift",   where:"Bottom row, two right of M — with Shift",                    physKey:".",  shift:true  },
-  "#": { name:"hash",         finger:"left middle + Shift",  where:"Top number row, above the 3 — with Shift",                   physKey:"3",  shift:true  },
-  "%": { name:"percent",      finger:"left index + Shift",   where:"Top number row, above the 5 — with Shift",                   physKey:"5",  shift:true  },
-  "&": { name:"ampersand",    finger:"right index + Shift",  where:"Top number row, above the 7 — with Shift",                   physKey:"7",  shift:true  },
-  "@": { name:"at",           finger:"left ring + Shift",    where:"Top number row, above the 2 — with Shift",                   physKey:"2",  shift:true  },
-  "|": { name:"pipe",         finger:"right pinky + Shift",  where:"Top right, above Enter (right of ]) — with Shift",           physKey:"\\", shift:true  },
+  "(": { name:"left paren",   finger:"right ring + Shift",   where:"Top number row, on the 9 key, with Shift",                   physKey:"9",  shift:true  },
+  ")": { name:"right paren",  finger:"right pinky + Shift",  where:"Top number row, on the 0 key, with Shift",                   physKey:"0",  shift:true  },
+  "{": { name:"left brace",   finger:"right pinky + Shift",  where:"Top-letter row, just right of P, with Shift",                                    physKey:"[",  shift:true  },
+  "}": { name:"right brace",  finger:"right pinky + Shift",  where:"Top-letter row, two keys right of P, with Shift",                           physKey:"]",  shift:true  },
+  "*": { name:"asterisk",     finger:"right middle + Shift", where:"Top number row, on the 8 key, with Shift",                   physKey:"8",  shift:true  },
+  "<": { name:"less than",    finger:"right middle + Shift", where:"Bottom row, just right of M, with Shift",                   physKey:",",  shift:true  },
+  ">": { name:"greater than", finger:"right ring + Shift",   where:"Bottom row, two right of M, with Shift",                    physKey:".",  shift:true  },
+  "#": { name:"hash",         finger:"left middle + Shift",  where:"Top number row, on the 3 key, with Shift",                   physKey:"3",  shift:true  },
+  "%": { name:"percent",      finger:"left index + Shift",   where:"Top number row, on the 5 key, with Shift",                   physKey:"5",  shift:true  },
+  "&": { name:"ampersand",    finger:"right index + Shift",  where:"Top number row, on the 7 key, with Shift",                   physKey:"7",  shift:true  },
+  "@": { name:"at",           finger:"left ring + Shift",    where:"Top number row, on the 2 key, with Shift",                   physKey:"2",  shift:true  },
+  "|": { name:"pipe",         finger:"right pinky + Shift",  where:"Top right, above Enter (right of ]), with Shift",           physKey:"\\", shift:true  },
   ".": { name:"period",       finger:"right ring",           where:"Bottom row, two right of M",                                 physKey:".",  shift:false },
   ",": { name:"comma",        finger:"right middle",         where:"Bottom row, just right of M",                                physKey:",",  shift:false },
   "-": { name:"hyphen",       finger:"right pinky",          where:"Top number row, right of the 0",                             physKey:"-",  shift:false },
   "/": { name:"slash",        finger:"right pinky",          where:"Bottom row, far right (left of right-Shift)",                physKey:"/",  shift:false },
-  "?": { name:"question mark",finger:"right pinky + Shift",  where:"Bottom row, far right — with Shift",                         physKey:"/",  shift:true  },
-  "!": { name:"exclamation",  finger:"left pinky + Shift",   where:"Top row, above the 1 — with Shift",                          physKey:"1",  shift:true  },
-  "$": { name:"dollar",       finger:"left index + Shift",   where:"Top number row, above the 4 — with Shift",                   physKey:"4",  shift:true  },
-  "+": { name:"plus",         finger:"right pinky + Shift",  where:"Top row, far right (above =) — with Shift",                  physKey:"=",  shift:true  },
-  "~": { name:"tilde",        finger:"left pinky + Shift",   where:"Top-left, above Tab — with Shift",                           physKey:"`",  shift:true  },
+  "?": { name:"question mark",finger:"right pinky + Shift",  where:"Bottom row, far right, with Shift",                         physKey:"/",  shift:true  },
+  "!": { name:"exclamation",  finger:"left pinky + Shift",   where:"Top number row, on the 1 key, with Shift",                          physKey:"1",  shift:true  },
+  "$": { name:"dollar",       finger:"left index + Shift",   where:"Top number row, on the 4 key, with Shift",                   physKey:"4",  shift:true  },
+  "+": { name:"plus",         finger:"right pinky + Shift",  where:"Top number row, on the = key, with Shift",                  physKey:"=",  shift:true  },
+  "~": { name:"tilde",        finger:"left pinky + Shift",   where:"Top-left, above Tab, with Shift",                           physKey:"`",  shift:true  },
   "\\":{ name:"backslash",    finger:"right pinky",          where:"Top-letter row, far right (right of ])",                     physKey:"\\", shift:false },
 };
 const mk = (chars) => chars.map(ch=>({ch,...SYMBOL_DB[ch]}));
@@ -611,7 +711,7 @@ const mk = (chars) => chars.map(ch=>({ch,...SYMBOL_DB[ch]}));
 /* ── Templates: each field swaps SYMBOLS + snippets + tracks. Everything else (keyboard
    diagram, learning scheduler, LiveSketch, breathing, ProgressRail, garden, voice) is shared. */
 const TEMPLATES = [
-  { id:"data", label:"Data & Analytics", blurb:"SQL, Python, Excel, Tableau (the original)",
+  { id:"data", pic:"bar_chart", label:"Data & Analytics", blurb:"SQL, Python, Excel, Tableau, Power BI",
     symbols: mk(["=",";","[",":","_",'"',"(","{","*","<",">","#","%","&","@","|"]),
     tracks: ["Mixed","SQL","Python","Excel","Tableau","Stats","Power BI"],
     snippets: [
@@ -636,7 +736,7 @@ const TEMPLATES = [
       // Joins, aggregations & data-quality patterns — the everyday shapes of migration/reconciliation work
       { level:"Phrase", track:"SQL", text:"JOIN orders o ON c.id = o.customer_id" },{ level:"Phrase", track:"SQL", text:"LEFT JOIN orders o ON c.id = o.customer_id" },
       { level:"Phrase", track:"SQL", text:"GROUP BY status HAVING COUNT(*) > 1" },{ level:"Phrase", track:"SQL", text:"WHERE o.id IS NULL" },
-      { level:"Phrase", track:"Python", text:'.groupby("region")["revenue"].sum()' },{ level:"Phrase", track:"Python", text:'pd.merge(orders, customers, on="id")' },
+      { level:"Phrase", track:"Python", text:'.groupby("region")["revenue"].sum()' },{ level:"Phrase", track:"Python", text:'orders.merge(customers, on="customer_id")' },
       { level:"Phrase", track:"Python", text:'.str.strip().str.lower()' },{ level:"Phrase", track:"Python", text:'.fillna(0)' },
       { level:"Phrase", track:"Excel", text:'=COUNTIF(A:A, "Active")' },{ level:"Phrase", track:"Excel", text:"=ISBLANK(A2)" },
       { level:"Phrase", track:"Excel", text:"=ISNUMBER(A2)" },{ level:"Phrase", track:"Excel", text:'=XLOOKUP(A2, B:B, C:C)' },
@@ -653,7 +753,7 @@ const TEMPLATES = [
       { level:"Line", track:"SQL", text:"SELECT status, COUNT(*) AS n FROM customers GROUP BY status;" },
       { level:"Line", track:"SQL", text:"SELECT status, COUNT(*) AS n FROM customers GROUP BY status HAVING COUNT(*) > 1;" },
       { level:"Line", track:"SQL", text:"SELECT region, COUNT(*), SUM(amt), AVG(amt) FROM orders GROUP BY region;" },
-      // Python pandas — the recurring merge/group/clean/null-handling moves in day-to-day analyst work
+      // Python pandas — the recurring merge/group/clean/null-handling moves in day-to-day data work
       { level:"Line", track:"Python", text:'df.groupby("region")["revenue"].sum()' },
       { level:"Line", track:"Python", text:'pd.merge(orders, customers, on="customer_id")' },
       { level:"Line", track:"Python", text:'df["region"] = df["region"].str.strip().str.lower()' },
@@ -670,23 +770,23 @@ const TEMPLATES = [
       { level:"Line", track:"Stats", text:"mean = sum(x) / len(x)" },{ level:"Line", track:"Power BI", text:"Total = SUM(Sales[Amount])" },
       { level:"Line", track:"Power BI", text:"Margin = DIVIDE([Profit], [Revenue])" },
     ]},
-  { id:"general", label:"General", blurb:"Everyday writing & email punctuation",
+  { id:"general", pic:"memo", label:"General", blurb:"Everyday writing & email punctuation",
     symbols: mk([".",",","'","-","/",":","?","!",'"',"(",")","@"]),
     tracks: ["Mixed","Everyday","Email"],
     snippets: [
       { level:"Word", track:"Everyday", text:"don't" },{ level:"Word", track:"Everyday", text:"24/7" },
       { level:"Word", track:"Everyday", text:"FYI:" },{ level:"Word", track:"Email", text:"Re:" },
-      { level:"Word", track:"Email", text:"@work.com" },{ level:"Word", track:"Email", text:"e.g." },
+      { level:"Word", track:"Email", text:"@example.com" },{ level:"Word", track:"Email", text:"e.g." },
       { level:"Phrase", track:"Everyday", text:"See you @ 5:30" },{ level:"Phrase", track:"Everyday", text:"Q: What's next?" },
       { level:"Phrase", track:"Email", text:"Re: Friday's meeting" },{ level:"Phrase", track:"Email", text:"Please reply by 5/12" },
       { level:"Line", track:"Everyday", text:"See you @ 5:30 - don't be late!" },
       { level:"Line", track:"Everyday", text:"It's a 24/7 service, right?" },
       { level:"Line", track:"Everyday", text:"Notes: bring ID, keys, phone." },
       { level:"Line", track:"Email", text:"Re: Friday's meeting (rescheduled)" },
-      { level:"Line", track:"Email", text:"Email me: sam@work.com" },
+      { level:"Line", track:"Email", text:"Email me: sam@example.com" },
       { level:"Line", track:"Email", text:"Q: What's next? A: We'll see." },
     ]},
-  { id:"healthcare", label:"Healthcare", blurb:"Charting: doses, units, vitals",
+  { id:"healthcare", pic:"clipboard", label:"Healthcare", blurb:"Charting: doses, units, vitals",
     symbols: mk([".","-","/",":","(",")","%",'"']),
     tracks: ["Mixed","Vitals","Meds","Notes"],
     snippets: [
@@ -714,19 +814,19 @@ const TEMPLATES = [
       { level:"Line", track:"Notes", text:"NKDA. Dx: E11.9 (Type 2 DM)" },
       { level:"Line", track:"Notes", text:"s/p appendectomy, incision healing well" },
     ]},
-  { id:"software", label:"Software / Web Dev", blurb:"Code: brackets, arrows, operators",
+  { id:"software", pic:"laptop", label:"Software / Web Dev", blurb:"Code: brackets, arrows, operators",
     symbols: mk([";","=","/","*","[","]","(",")",'"',"<",">","{","}"]),
     tracks: ["Mixed","JavaScript","HTML","CSS"],
     snippets: [
       { level:"Word", track:"JavaScript", text:"const" },{ level:"Word", track:"JavaScript", text:"=>" },
-      { level:"Word", track:"JavaScript", text:"==" },{ level:"Word", track:"JavaScript", text:".map()" },
+      { level:"Word", track:"JavaScript", text:"===" },{ level:"Word", track:"JavaScript", text:".map()" },
       { level:"Word", track:"HTML", text:"<div>" },{ level:"Word", track:"HTML", text:"</div>" },
       { level:"Word", track:"CSS", text:"{ }" },{ level:"Word", track:"CSS", text:"px;" },
       { level:"Phrase", track:"JavaScript", text:"const total =" },{ level:"Phrase", track:"JavaScript", text:"x => x * 2" },
       { level:"Phrase", track:"HTML", text:'class="card"' },{ level:"Phrase", track:"CSS", text:"color: #fff;" },
       // Recurring shapes — destructuring, async/fetch, and the JSX/flex patterns that repeat in every project
       { level:"Phrase", track:"JavaScript", text:"const { data } = await res.json();" },{ level:"Phrase", track:"JavaScript", text:".filter(Boolean)" },
-      { level:"Phrase", track:"HTML", text:"onClick={handleClick}" },{ level:"Phrase", track:"CSS", text:"display: flex;" },
+      { level:"Phrase", track:"JavaScript", text:"onClick={handleClick}" },{ level:"Phrase", track:"CSS", text:"display: flex;" },
       { level:"Line", track:"JavaScript", text:"const total = sum(items);" },
       { level:"Line", track:"JavaScript", text:"arr.map(x => x * 2)" },
       { level:"Line", track:"JavaScript", text:"if (x > 0) { return x; }" },
@@ -738,11 +838,15 @@ const TEMPLATES = [
       { level:"Line", track:"JavaScript", text:"const { name, email } = user;" },
       { level:"Line", track:"JavaScript", text:"export default function App() {}" },
       { level:"Line", track:"JavaScript", text:"const [count, setCount] = useState(0);" },
-      { level:"Line", track:"HTML", text:'<input type="text" value={value} onChange={onChange} />' },
-      { level:"Line", track:"HTML", text:'<button onClick={handleClick}>Save</button>' },
+      { level:"Line", track:"JavaScript", text:'<input type="text" value={value} onChange={onChange} />' },
+      { level:"Line", track:"JavaScript", text:'<button onClick={handleClick}>Save</button>' },
+      // plain HTML: the three React lines above are JavaScript (JSX), so HTML keeps its own set
+      { level:"Phrase", track:"HTML", text:'type="submit"' },
+      { level:"Line", track:"HTML", text:'<input type="email" name="email" required>' },
+      { level:"Line", track:"HTML", text:'<button type="submit">Save</button>' },
       { level:"Line", track:"CSS", text:".card:hover { transform: scale(1.02); }" },
     ]},
-  { id:"cyber", label:"Cybersecurity / IT", blurb:"Shell, configs, addresses",
+  { id:"cyber", pic:"locked", label:"Cybersecurity / IT", blurb:"Shell, configs, addresses",
     symbols: mk([".","-","/",":","@","=","*","|","~","\\"]),
     tracks: ["Mixed","Shell","Network","Logs"],
     snippets: [
@@ -758,7 +862,7 @@ const TEMPLATES = [
       { level:"Line", track:"Shell", text:"nmap -sV 192.168.1.0/24" },
       { level:"Line", track:"Shell", text:"chmod 755 ./run.sh" },
       { level:"Line", track:"Network", text:"ssh user@host -p 22" },
-      { level:"Line", track:"Network", text:"curl -X POST api/v1/login" },
+      { level:"Line", track:"Network", text:"curl -X POST https://example.com/api/v1/login" },
       { level:"Line", track:"Logs", text:"grep -i error log.txt | wc -l" },
       { level:"Line", track:"Logs", text:"cat /etc/passwd | grep root" },
       { level:"Line", track:"Shell", text:"find / -perm -4000 -type f 2>/dev/null" },
@@ -768,11 +872,11 @@ const TEMPLATES = [
       { level:"Line", track:"Logs", text:"grep -E 'error|fail' /var/log/auth.log" },
       { level:"Line", track:"Logs", text:"awk '{print $1}' access.log | sort | uniq -c | sort -rn" },
     ]},
-  { id:"finance", label:"Finance / Accounting", blurb:"Spreadsheets, figures, formulas",
+  { id:"finance", pic:"money_bag", label:"Finance / Accounting", blurb:"Spreadsheets, figures, formulas",
     symbols: mk([".",",","-",":","=","(",")","%","$","*","+"]),
     tracks: ["Mixed","Formulas","Figures","Reports"],
     snippets: [
-      { level:"Word", track:"Formulas", text:"=SUM(" },{ level:"Word", track:"Formulas", text:"=AVG(" },
+      { level:"Word", track:"Formulas", text:"=SUM(" },{ level:"Word", track:"Formulas", text:"=AVERAGE(" },
       { level:"Word", track:"Formulas", text:"B2:B12" },{ level:"Word", track:"Figures", text:"$1.07" },
       { level:"Word", track:"Figures", text:"12.4%" },{ level:"Word", track:"Reports", text:"Q3" },
       { level:"Word", track:"Reports", text:"YoY" },
@@ -796,6 +900,10 @@ const TEMPLATES = [
       { level:"Line", track:"Reports", text:"Debt-to-equity ratio: 0.65" },
     ]},
 ];
+/* 3D pictures (Fluent Emoji by Microsoft, MIT). Always decorative: the words beside them carry the meaning.
+   The offline build passes the same files in as window.KG_ART, so it needs no network. */
+const artSrc = (n) => (window.KG_ART && window.KG_ART[n]) || "assets/art/"+n+"_3d_v01.webp";
+function Pic({n,size=24,cls}){ return <img className={"art3d kf-pic"+(cls?" "+cls:"")} src={artSrc(n)} width={size} height={size} style={{width:size,height:size}} alt="" aria-hidden="true" decoding="async"/>; }
 const TPL_BY_ID = Object.fromEntries(TEMPLATES.map(t=>[t.id,t]));
 
 // Active template — populated by applyTemplate(id). Components read these unchanged.
@@ -1012,8 +1120,8 @@ function diagnose(targetCh,actualCh){
   if(!t) return null;
   if(a){
     if(a.base===t.base){
-      if(t.shift&&!a.shift) return `Right key — ${label(targetCh)} just needs Shift.`;
-      if(!t.shift&&a.shift) return `Right key — ease off Shift for ${label(targetCh)}.`;
+      if(t.shift&&!a.shift) return `Right key. ${label(targetCh)} just needs Shift.`;
+      if(!t.shift&&a.shift) return `Right key. Ease off Shift for ${label(targetCh)}.`;
     }
     const dx=t.x-a.x, dy=t.y-a.y, adx=Math.abs(dx), ady=Math.abs(dy);
     const h=dx>0?"right":"left", v=dy>0?"down":"up";
@@ -1021,9 +1129,9 @@ function diagnose(targetCh,actualCh){
     if(ady<0.5) dir=`just to the ${h}`;
     else if(adx<0.6) dir=`one row ${v}`;
     else dir=`${v} and to the ${h}`;
-    return `You hit ${label(actualCh)} — ${label(targetCh)} is ${dir}${t.shift?", with Shift":""}.`;
+    return `You hit ${label(actualCh)}. The ${label(targetCh)} key is ${dir}${t.shift?", with Shift":""}.`;
   }
-  return `Not quite — aim for ${label(targetCh)}${t.shift?" (with Shift)":""}.`;
+  return `Not quite. Aim for ${label(targetCh)}${t.shift?" (with Shift)":""}.`;
 }
 
 // A "day" boundary in the user's own local calendar, not UTC — toISOString() rolls over
@@ -1075,9 +1183,9 @@ const pick=stats=>{const w=SYMBOLS.map(s=>weakness(stats[s.ch]));const tot=w.red
    from Words → Phrases at T2, Phrases → Lines at T3. Manual level pick always
    wins. All schema fields default safely on read; existing saves load clean. */
 const DIFF_PRESETS = {
-  fast:   { label:"Fast Track",    blurb:"Lower bar — gets you moving",        attempts: 8,  errorRate: 0.12, latMedian: 750 },
-  normal: { label:"Normal",        blurb:"The default · balanced",             attempts: 12, errorRate: 0.08, latMedian: 600 },
-  stone:  { label:"Set in Stone",  blurb:"Strict — proves it's locked in",     attempts: 20, errorRate: 0.04, latMedian: 500 },
+  fast:   { label:"Fast Track",    blurb:"Lower bar, gets you moving",        attempts: 8,  errorRate: 0.12, latMedian: 750 },
+  normal: { label:"Normal",        blurb:"The default, balanced",             attempts: 12, errorRate: 0.08, latMedian: 600 },
+  stone:  { label:"Set in Stone",  blurb:"Strict, for keys you know cold",     attempts: 20, errorRate: 0.04, latMedian: 500 },
 };
 const DIFF_KEYS = Object.keys(DIFF_PRESETS);
 const isDiff = (k)=>DIFF_KEYS.indexOf(k)>=0;
@@ -1167,22 +1275,22 @@ const randomSketch=cur=>{ if(SKETCHES.length<2)return 0; let i; do{ i=Math.floor
 
 /* ── Biodiversity ladder — unlock order mirrors real ecological succession ── */
 const GARDEN_LADDER=[
-  {id:"wf",   name:"native wildflowers",      emoji:"🌸",threshold:3,
-   fact:"Plant in clusters of a few square feet — pollinators find and forage them far more easily."},
-  {id:"water",name:"a birdbath",              emoji:"💧",threshold:8,
-   fact:"Wildlife needs three things: food, water, and cover. This is the water."},
-  {id:"bh",   name:"a bee house",             emoji:"🐝",threshold:15,
-   fact:"Solitary bees can pollinate up to ~20× more than honeybees — and most can't sting."},
-  {id:"bug",  name:"a bug hotel",             emoji:"🌿",threshold:24,
-   fact:"Fallen leaves shelter insects through winter — food for ground-feeding birds."},
-  {id:"berry",name:"berry shrubs",            emoji:"🫐",threshold:35,
-   fact:"Native berries pack more fat and energy than invasive fruit, and birds prefer them."},
-  {id:"oak",  name:"a native oak & nest box", emoji:"🌳",threshold:48,
-   fact:"One oak can host hundreds of caterpillar species — the food nesting birds feed their young."},
-  {id:"bat",  name:"a bat house",             emoji:"🦇",threshold:63,
-   fact:"A single insect-eating bat can eat about 1,000 mosquito-sized insects in one night."},
-  {id:"cert", name:"certified habitat",       emoji:"🏆",threshold:80,
-   fact:"Skip pesticides — they kill the very insects and birds you're trying to attract."},
+  {id:"wf",   name:"native wildflowers",      pic:"blossom",threshold:3,
+   fact:"Plant them in clumps a few feet wide. Pollinators find a clump more easily than single flowers."},
+  {id:"water",name:"a birdbath",              pic:"droplet",threshold:8,
+   fact:"Wildlife needs four things: food, water, cover and a place to raise young. This is the water."},
+  {id:"bh",   name:"a bee house",             pic:"honeybee",threshold:15,
+   fact:"Solitary bees live alone, with no hive to guard, so they rarely sting. Male bees can't sting at all."},
+  {id:"bug",  name:"a bug hotel",             pic:"herb",threshold:24,
+   fact:"Fallen leaves shelter insects through winter. Those insects feed ground-feeding birds."},
+  {id:"berry",name:"berry shrubs",            pic:"blueberries",threshold:35,
+   fact:"In one New York study, the berries highest in fat and energy came from native shrubs, not invasive ones."},
+  {id:"oak",  name:"a native oak & nest box", pic:"deciduous_tree",threshold:48,
+   fact:"Oaks host hundreds of caterpillar species. Many birds feed those caterpillars to their young."},
+  {id:"bat",  name:"a bat house",             pic:"bat",threshold:63,
+   fact:"An insect-eating bat can eat about half its body weight in insects in one night."},
+  {id:"cert", name:"certified habitat",       pic:"trophy",threshold:80,
+   fact:"Skip pesticides. They can kill the insects your birds, bats and frogs came to eat."},
 ];
 const GARDEN_BY_ID=Object.fromEntries(GARDEN_LADDER.map(l=>[l.id,l]));
 
@@ -1194,47 +1302,48 @@ const GARDEN_BY_ID=Object.fromEntries(GARDEN_LADDER.map(l=>[l.id,l]));
    both grows the scene AND widens the pool, so the two loops reinforce each other. */
 const VISITOR_POOL={
   wf:[
-    {id:"wf-monarch",name:"a monarch butterfly",emoji:"🦋",rarity:"common",fact:"Monarchs travel up to 3,000 miles on migration — fueled entirely by nectar."},
-    {id:"wf-ladybug",name:"a ladybug",emoji:"🐞",rarity:"common",fact:"A single ladybug can eat about 5,000 aphids in its lifetime."},
-    {id:"wf-hummingbird",name:"a hummingbird",emoji:"🐦",rarity:"rare",fact:"A hummingbird's heart can beat over 1,200 times a minute in flight."},
+    {id:"wf-monarch",name:"a monarch butterfly",pic:"butterfly",rarity:"common",fact:"Monarchs can travel up to 3,000 miles on migration, fueled by flower nectar."},
+    {id:"wf-ladybug",name:"a ladybug",pic:"lady_beetle",rarity:"common",fact:"One ladybug can eat up to 5,000 aphids in its lifetime."},
+    {id:"wf-hummingbird",name:"a hummingbird",pic:"bird",rarity:"rare",fact:"A hummingbird's heart can beat over 1,200 times a minute in flight."},
   ],
   water:[
-    {id:"water-frog",name:"a tree frog",emoji:"🐸",rarity:"common",fact:"Frogs breathe partly through their skin — it has to stay moist to work."},
-    {id:"water-dove",name:"a mourning dove",emoji:"🕊️",rarity:"common",fact:"Doves can drink by suction, without tilting their heads back like most birds."},
-    {id:"water-heron",name:"a green heron",emoji:"🦩",rarity:"rare",fact:"Green herons are one of the few birds known to use tools — dropping bait to lure fish."},
+    {id:"water-frog",name:"a tree frog",pic:"frog",rarity:"common",fact:"Frogs breathe partly through their skin, so it has to stay moist."},
+    {id:"water-dove",name:"a mourning dove",pic:"dove",rarity:"common",fact:"Doves can drink by suction, without tilting their heads back like most birds."},
+    {id:"water-heron",name:"a green heron",pic:"feather",rarity:"rare",fact:"Green herons are among the few birds known to fish with bait. They drop it on the water and wait."},
   ],
   bh:[
-    {id:"bh-masonbee",name:"a mason bee",emoji:"🐝",rarity:"common",fact:"Mason bees are gentle, mostly stingless, and pollinate more per visit than honeybees."},
-    {id:"bh-hoverfly",name:"a hoverfly",emoji:"🪰",rarity:"common",fact:"Hoverflies mimic bee coloring for protection but can't sting at all."},
-    {id:"bh-carpenterbee",name:"a carpenter bee",emoji:"🐝",rarity:"uncommon",fact:"Carpenter bees drill nest tunnels so precise they're often mistaken for machine work."},
+    {id:"bh-masonbee",name:"a mason bee",pic:"honeybee",rarity:"common",fact:"Mason bees nest in hollow stems and tubes, and seal each room with mud. That's where the name comes from."},
+    {id:"bh-hoverfly",name:"a hoverfly",pic:"fly",rarity:"common",fact:"Hoverflies mimic bee coloring for protection but can't sting at all."},
+    {id:"bh-carpenterbee",name:"a carpenter bee",pic:"honeybee",rarity:"uncommon",fact:"A female carpenter bee chews a perfectly round hole, about half an inch wide, to start her nest in wood."},
   ],
   bug:[
-    {id:"bug-ladybeetle",name:"an Asian lady beetle",emoji:"🐞",rarity:"common",fact:"Ground-feeding birds rely on the insects sheltering in leaf litter through winter."},
-    {id:"bug-cricket",name:"a field cricket",emoji:"🦗",rarity:"common",fact:"Crickets chirp faster in warmer weather — you can roughly estimate temperature by counting chirps."},
-    {id:"bug-firefly",name:"a firefly",emoji:"✨",rarity:"uncommon",fact:"Fireflies flash in patterns unique to their species — it's how they find the right mate in the dark."},
+    {id:"bug-ladybeetle",name:"an Asian lady beetle",pic:"lady_beetle",rarity:"common",fact:"This one isn't native to North America. It eats plenty of aphids, but it competes with native ladybugs for them."},
+    {id:"bug-cricket",name:"a field cricket",pic:"cricket",rarity:"common",fact:"Crickets chirp faster in warmer weather, so you can roughly tell the temperature from their chirps."},
+    {id:"bug-firefly",name:"a firefly",pic:"sparkles",rarity:"uncommon",fact:"Each firefly species has its own flash pattern. That's how they find the right mate in the dark."},
   ],
   berry:[
-    {id:"berry-waxwing",name:"a cedar waxwing",emoji:"🐦",rarity:"uncommon",fact:"Waxwings travel in tight flocks and can occasionally get tipsy on fermented berries."},
-    {id:"berry-robin",name:"an American robin",emoji:"🐦",rarity:"common",fact:"Robins can find worms mostly by sight and vibration, not smell."},
-    {id:"berry-catbird",name:"a gray catbird",emoji:"🐦",rarity:"rare",fact:"Catbirds can mimic other birds' songs, weaving them into their own — like a mixtape."},
+    {id:"berry-waxwing",name:"a cedar waxwing",pic:"bird",rarity:"uncommon",fact:"Waxwings travel in tight flocks and can occasionally get tipsy on fermented berries."},
+    {id:"berry-robin",name:"an American robin",pic:"bird",rarity:"common",fact:"Robins seem to use both sight and hearing to find worms."},
+    {id:"berry-catbird",name:"a gray catbird",pic:"bird",rarity:"rare",fact:"Catbirds copy other birds' songs and weave them into their own, like a mixtape."},
   ],
   oak:[
-    {id:"oak-chickadee",name:"a chickadee",emoji:"🐦",rarity:"common",fact:"Chickadees cache thousands of seeds each fall and remember most of the hiding spots."},
-    {id:"oak-squirrel",name:"a gray squirrel",emoji:"🐿️",rarity:"common",fact:"Squirrels 'plant' extra acorns as they cache them — accidentally growing new oaks."},
-    {id:"oak-owl",name:"a screech owl",emoji:"🦉",rarity:"rare",fact:"Screech owls are small enough to nest in an old woodpecker hole in a mature oak."},
+    {id:"oak-chickadee",name:"a chickadee",pic:"bird",rarity:"common",fact:"Chickadees hide seeds in many separate spots each fall. The memory part of their brain grows as they do."},
+    {id:"oak-squirrel",name:"a gray squirrel",pic:"chipmunk",rarity:"common",fact:"Squirrels bury acorns to eat later. The ones they never dig up can grow into new oaks."},
+    {id:"oak-owl",name:"a screech owl",pic:"owl",rarity:"rare",fact:"Screech owls are small enough to nest in an old woodpecker hole in a mature oak."},
   ],
   bat:[
-    {id:"bat-luna",name:"a luna moth",emoji:"🌙",rarity:"uncommon",fact:"Luna moths have no mouths as adults — they live for about a week, purely to reproduce."},
-    {id:"bat-nightjar",name:"a nightjar",emoji:"🌌",rarity:"uncommon",fact:"Nightjars are so well camouflaged on the ground that people can walk right past a nesting one."},
-    {id:"bat-littlebrown",name:"a little brown bat",emoji:"🦇",rarity:"rare",fact:"A little brown bat can eat over 1,000 mosquito-sized insects in a single hour."},
+    {id:"bat-luna",name:"a luna moth",pic:"crescent_moon",rarity:"uncommon",fact:"Adult luna moths don't eat. They live for about a week, just long enough to mate and lay eggs."},
+    {id:"bat-nightjar",name:"a nightjar",pic:"feather",rarity:"uncommon",fact:"Nightjars are so well camouflaged on the ground that people can walk right past a nesting one."},
+    {id:"bat-littlebrown",name:"a little brown bat",pic:"bat",rarity:"rare",fact:"A little brown bat eats 4 to 8 grams of insects a night, about the weight of a grape or two."},
   ],
   cert:[
-    {id:"cert-hummingbird2",name:"a ruby-throated hummingbird",emoji:"🐦",rarity:"uncommon",fact:"They're the only hummingbird species that regularly breeds east of the Mississippi."},
-    {id:"cert-swallowtail",name:"a swallowtail butterfly",emoji:"🦋",rarity:"uncommon",fact:"Swallowtail caterpillars smell faintly like rotten fruit to predators — a defense, not an accident."},
-    {id:"cert-fox",name:"a red fox",emoji:"🦊",rarity:"rare",fact:"A fully certified habitat has enough food, water, and cover to occasionally draw in a passing fox."},
+    {id:"cert-hummingbird2",name:"a ruby-throated hummingbird",pic:"bird",rarity:"uncommon",fact:"It's the only hummingbird that breeds in North America east of the Great Plains."},
+    {id:"cert-swallowtail",name:"a swallowtail butterfly",pic:"butterfly",rarity:"uncommon",fact:"When bothered, a swallowtail caterpillar pushes out a forked orange gland that smells bad to predators."},
+    {id:"cert-fox",name:"a red fox",pic:"fox",rarity:"rare",fact:"A fully certified habitat has enough food, water, and cover to occasionally draw in a passing fox."},
   ],
 };
 const VISITOR_BY_ID=Object.fromEntries(Object.values(VISITOR_POOL).flat().map(v=>[v.id,v]));
+const cap=(t)=>t.charAt(0).toUpperCase()+t.slice(1);
 const VISITOR_TOTAL=Object.keys(VISITOR_BY_ID).length;
 const RARITY_WEIGHT={common:70,uncommon:25,rare:8};
 const availableVisitors=(unlocked)=>unlocked.flatMap(id=>VISITOR_POOL[id]||[]);
@@ -1289,6 +1398,26 @@ const loadStreak=()=>{
 
 const NO_PHYSICAL_KB=(()=>{try{return window.matchMedia("(pointer:coarse)").matches&&!window.matchMedia("(pointer:fine)").matches;}catch(e){return false;}})();
 
+/* ── Shared page parts: breadcrumb and footer, on every screen (the touch-only screen too) ── */
+function Crumb(){
+  return <nav className="sn-crumb" aria-label="Breadcrumb"><ol><li><a href="https://michaelnocito.github.io/"><span aria-hidden="true">‹</span> Michael Nocito</a></li><li aria-hidden="true">/</li><li aria-current="page">Keygarden</li></ol></nav>;
+}
+function SiteFoot(){
+  return (
+    <footer className="kf-footer">
+      <div className="kf-footer-kits">
+        <h2 className="kf-footer-kits-label">Learn what the symbols do, with Skill by Skill</h2>
+        <div className="kf-footer-kits-row">
+          <a className="kf-footer-kit" href="https://michaelnocito.github.io/analyst-prep-kit/sql/" target="_blank" rel="noopener">SQL Kit</a>
+          <a className="kf-footer-kit" href="https://michaelnocito.github.io/analyst-prep-kit/excel/" target="_blank" rel="noopener">Excel Kit</a>
+          <a className="kf-footer-kit" href="https://michaelnocito.github.io/analyst-prep-kit/" target="_blank" rel="noopener">All kits</a>
+        </div>
+      </div>
+      {window.snNav&&<div className="kf-sitenav" dangerouslySetInnerHTML={{__html:window.snNav()}}/>}
+    </footer>
+  );
+}
+
 /* ── App ── */
 function App(){
   const [tplId,setTplId]=useState(initialTemplateId); // null => show first-run field picker
@@ -1308,7 +1437,7 @@ function App(){
   const [garden,setGarden]=useState(loadGarden);
   // Progression state: lifted to App so the tier-effect can drive auto-advance + tier badge.
   // Defaults applied on read; existing saves with no progression fields load clean.
-  const [level,setLevel]=useState(()=>store.load().level||"Words");
+  const [level,setLevel]=useState(()=>{const l=store.load().level;return LEVELS.includes(l)?l:"Words";});
   const [diff,setDiff]=useState(loadDiff);
   const [autoAdvance,setAutoAdvance]=useState(loadAutoAdvance);
   const [tier,setTier]=useState(()=>loadTierFor(tplId||"data"));
@@ -1446,14 +1575,24 @@ function App(){
   const toggleWelcome=useCallback(()=>setWelcome(w=>{const nx=!w;if(!nx)store.save({welcomeSeen:true});return nx;}),[]);
   const startApp=useCallback(()=>{store.save({welcomeSeen:true});setWelcome(false);setMode("drill");},[]);
   const toggleMute=()=>setMuted(m=>!m);
-  const resetAll=()=>{store.clear();setStats(blankStatsFor(ACTIVE_TPL));setSketch(blankSketch());setStreak(blankStreak());setGarden(blankGarden());setTier(blankTier());setMastered({});setLevel("Words");setDiff("normal");setAutoAdvance(true);setSens(0.4);setRelaxOn(false);setMuted(true);setWelcome(true);setBreathe(0);setShowSet(false);setTplId(null);};
+  const [askReset,setAskReset]=useState(false);
+  useEffect(()=>{if(!showSet)setAskReset(false);},[showSet]);
+  const resetAll=()=>{if(!askReset){setAskReset(true);return;}setAskReset(false);store.clear();setStats(blankStatsFor(ACTIVE_TPL));setSketch(blankSketch());setStreak(blankStreak());setGarden(blankGarden());setTier(blankTier());setMastered({});setLevel("Words");setDiff("normal");setAutoAdvance(true);setSens(0.4);setRelaxOn(false);setMuted(true);setWelcome(true);setBreathe(0);setShowSet(false);setTplId(null);};
   const sensLabel=sens<0.25?"Rarely":sens<0.55?"Calm":sens<0.8?"Attentive":"Eager";
   const total=useMemo(()=>Object.values(stats).reduce((s,x)=>s+x.attempts,0),[stats]);
   if(NO_PHYSICAL_KB)return(
-    <div className="kf-root" style={{display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",minHeight:"100vh",padding:"2rem",textAlign:"center"}}>
-      <div style={{fontSize:"2.5rem",marginBottom:"1rem"}}>{"{ }"}</div>
-      <h2 style={{margin:"0 0 .6rem",fontSize:"1.3rem"}}>Keygarden needs a physical keyboard</h2>
-      <p style={{color:"var(--dim)",fontSize:".95rem",maxWidth:"30ch",margin:"0 auto",lineHeight:1.55}}>This is a typing trainer for real keys — it doesn't work on touch-only screens. Open it on a laptop or desktop.</p>
+    <div className="kf-root">
+      <header className="kf-topbar">
+        <Crumb/>
+        <div className="kf-brand"><span className="kf-glyph" aria-hidden="true">{"{ }"}</span><h1 className="kf-brandname">Keygarden</h1></div>
+      </header>
+      <main className="kf-touch" id="main" tabIndex={-1}>
+        <span className="kf-tile lg" aria-hidden="true"><Pic n="keyboard" size={64}/></span>
+        <h2>Keygarden needs a physical keyboard</h2>
+        <p>It trains your fingers on real keys, so it doesn't run on a touch-only screen. Open this page on a laptop or desktop.</p>
+        <p className="kf-dim">There you pick a field, warm up on one symbol at a time, then type short, real lines. A small garden grows as you practice.</p>
+      </main>
+      <SiteFoot/>
     </div>
   );
 
@@ -1470,17 +1609,17 @@ function App(){
         {welcome&&<Welcome onStart={dismissWelcomeAndStay} onClose={toggleWelcome} muted={muted} hasField={false} fieldLabel="" tpl={null}/>}
         {breathe>0&&<BreatheOverlay cycles={breathe} onClose={closeBreathe}/>}
         <header className="kf-topbar">
-          <nav className="sn-crumb" aria-label="Breadcrumb"><ol><li><a href="https://michaelnocito.github.io/"><span aria-hidden="true">‹</span> Michael Nocito</a></li><li aria-hidden="true">/</li><li aria-current="page">Keygarden</li></ol></nav>
-          <div className="kf-brand"><span className="kf-glyph">{"{ }"}</span><h1 className="kf-brandname">Keygarden</h1></div>
+          <Crumb/>
+          <div className="kf-brand"><span className="kf-glyph" aria-hidden="true">{"{ }"}</span><h1 className="kf-brandname">Keygarden</h1></div>
           <div className="kf-controls">
-            <button className="kf-mute" onClick={()=>setBreathe(3)} title="take 3 slow breaths — settle your shoulders">~</button>
-            <button className={"kf-mute"+(welcome?" on":"")} onClick={toggleWelcome} title="welcome &amp; how it works">?</button>
+            <button className="kf-mute" onClick={()=>setBreathe(3)} title="Take 3 slow breaths" aria-label="Take 3 slow breaths"><Pic n="leaf_fluttering_in_wind"/></button>
+            <button className={"kf-mute"+(welcome?" on":"")} onClick={toggleWelcome} title="How it works" aria-label="How it works" aria-expanded={welcome}><Pic n="red_question_mark"/></button>
           </div>
         </header>
-        <div className="kf-stage" style={{gridTemplateColumns:"1fr",maxWidth:"720px"}}>
+        <div className="kf-stage" style={{gridTemplateColumns:"minmax(0,1fr)",maxWidth:"720px"}}>
           <main className="kf-work" id="main" tabIndex={-1}><Picker onPick={chooseTemplate} current={cancelTo} onCancel={cancelTo?()=>setTplId(cancelTo):null}/></main>
         </div>
-        <footer className="kf-footer">{window.snNav&&<div className="kf-sitenav" dangerouslySetInnerHTML={{__html:window.snNav()}}/>}</footer>
+        <SiteFoot/>
       </div>
     );
   }
@@ -1489,26 +1628,25 @@ function App(){
     <div className="kf-root" key={tplId}>
       <SketchDefs/>
       <header className="kf-topbar">
-        <nav className="sn-crumb" aria-label="Breadcrumb"><ol><li><a href="https://michaelnocito.github.io/"><span aria-hidden="true">‹</span> Michael Nocito</a></li><li aria-hidden="true">/</li><li aria-current="page">Keygarden</li></ol></nav>
-        <div className="kf-brand"><span className="kf-glyph">{"{ }"}</span><h1 className="kf-brandname">Keygarden</h1><span className="kf-field-pill" title="Click to change field" onClick={()=>setTplId(null)}>{ACTIVE_TPL.label}<span className="kf-field-pill-caret" aria-hidden="true">▾</span></span></div>
-        <nav className="kf-nav">
-          <button className={mode==="drill"?"on":""} onClick={()=>setMode("drill")}>Drill keys</button>
-          <button className={mode==="snippet"?"on":""} onClick={()=>setMode("snippet")}>Type code</button>
-          <button className={mode==="garden"?"on":""} onClick={()=>setMode("garden")}>Garden</button>
+        <Crumb/>
+        <div className="kf-brand"><span className="kf-glyph" aria-hidden="true">{"{ }"}</span><h1 className="kf-brandname">Keygarden</h1><button type="button" className="kf-field-pill" title="Change field" onClick={()=>setTplId(null)}>{ACTIVE_TPL.label}<span className="kf-field-pill-caret" aria-hidden="true">▾</span></button></div>
+        <nav className="kf-nav" aria-label="Practice">
+          <button className={mode==="drill"?"on":""} aria-current={mode==="drill"?"page":undefined} onClick={()=>setMode("drill")}>Drill keys</button>
+          <button className={mode==="snippet"?"on":""} aria-current={mode==="snippet"?"page":undefined} onClick={()=>setMode("snippet")}>Type code</button>
+          <button className={mode==="garden"?"on":""} aria-current={mode==="garden"?"page":undefined} onClick={()=>setMode("garden")}>Garden</button>
         </nav>
         <div className="kf-controls">
           {installPrompt&&!installDismissed&&!isStandalone&&(
-            <span className="kf-install kf-fade" onClick={triggerInstall} title="Install Keygarden as a desktop app — works offline and gets a Start Menu shortcut">
-              <span className="kf-install-arrow" aria-hidden="true">⬇</span>
-              <span className="kf-install-label">Install app</span>
-              <span className="kf-install-x" onClick={e=>{e.stopPropagation();dismissInstall();}} title="Not now" role="button" aria-label="Dismiss">×</span>
+            <span className="kf-install kf-fade">
+              <button type="button" className="kf-install-go" onClick={triggerInstall} title="Runs in its own window and works offline">Install app</button>
+              <button type="button" className="kf-install-x" onClick={dismissInstall} aria-label="Hide the install button">×</button>
             </span>
           )}
-          <button className={"kf-mute"+(welcome?" on":"")} onClick={toggleWelcome} title="welcome &amp; how it works">?</button>
-          <button className={"kf-mute speech"+(voiceOn?" on":"")} onClick={()=>setVoiceOn(v=>!v)} title={voiceOn?"voice coaching on — click to mute":"voice coaching off — click to enable"}>🔊</button>
-          <button className={"kf-mute"+(muted?" off":"")} onClick={toggleMute} title={muted?"sound off":"sound on"}>♪</button>
-          <button className="kf-mute" onClick={()=>setBreathe(3)} title="take 3 slow breaths — settle your shoulders">~</button>
-          <button className="kf-mute" onClick={()=>setShowSet(s=>!s)} title="settings">⚙</button>
+          <button className={"kf-mute"+(welcome?" on":"")} onClick={toggleWelcome} title="How it works" aria-label="How it works" aria-expanded={welcome}><Pic n="red_question_mark"/></button>
+          <button className={"kf-mute"+(voiceOn?" on":" off")} onClick={()=>setVoiceOn(v=>!v)} title={voiceOn?"Voice coaching is on":"Voice coaching is off"} aria-label="Voice coaching" aria-pressed={voiceOn}><Pic n="speech_balloon"/></button>
+          <button className={"kf-mute"+(muted?" off":" on")} onClick={toggleMute} title={muted?"Sound is off":"Sound is on"} aria-label="Sound" aria-pressed={!muted}><Pic n="musical_note"/></button>
+          <button className="kf-mute" onClick={()=>setBreathe(3)} title="Take 3 slow breaths" aria-label="Take 3 slow breaths"><Pic n="leaf_fluttering_in_wind"/></button>
+          <button className={"kf-mute"+(showSet?" on":"")} onClick={()=>setShowSet(s=>!s)} title="Settings" aria-label="Settings" aria-expanded={showSet}><Pic n="gear"/></button>
         </div>
       </header>
       {welcome&&<Welcome onStart={startApp} onClose={toggleWelcome} muted={muted} hasField={true} fieldLabel={ACTIVE_TPL.label} tpl={ACTIVE_TPL}/>}
@@ -1516,41 +1654,42 @@ function App(){
       {newUnlock&&<GardenUnlockToast step={newUnlock} onClose={()=>setNewUnlock(null)}/>}
       {showSet&&(
         <div className="kf-settings-wrap" onClick={e=>{if(e.target===e.currentTarget)setShowSet(false);}}>
-          <div className="kf-settings kf-fade">
-            <label style={{display:"block",marginBottom:".35rem"}}>Field</label>
+          <div className="kf-settings kf-fade" role="dialog" aria-label="Settings">
+            <div className="kf-settings-head"><h2>Settings</h2><button type="button" className="kf-welcome-x" onClick={()=>setShowSet(false)}>Close</button></div>
+            <h3 className="kf-settings-h">Field</h3>
             <div className="kf-fieldgrid">
               {TEMPLATES.map(t=>(
-                <button key={t.id} className={"kf-fieldbtn"+(t.id===tplId?" on":"")} onClick={()=>chooseTemplate(t.id)}>
+                <button key={t.id} className={"kf-fieldbtn"+(t.id===tplId?" on":"")} aria-pressed={t.id===tplId} onClick={()=>chooseTemplate(t.id)}>
                   <span className="kf-fieldbtn-label">{t.label}</span>
                   <span className="kf-fieldbtn-blurb">{t.blurb}</span>
                 </button>
               ))}
             </div>
             <p className="kf-dim" style={{margin:".4rem 0 .9rem"}}>Switching keeps each field's progress separate. Your garden and sketches stay shared.</p>
-            <label style={{display:"block",marginBottom:".15rem"}}>Mastery bar</label>
+            <h3 className="kf-settings-h">Mastery bar</h3>
             <div className="kf-diffgrid">
               {DIFF_KEYS.map(k=>{
                 const p=DIFF_PRESETS[k];
                 return (
-                  <button key={k} className={"kf-diffbtn"+(diff===k?" on":"")} onClick={()=>setDiff(k)} title={`${p.attempts}+ attempts, ≤${Math.round(p.errorRate*100)}% errors, ≤${p.latMedian}ms median`}>
+                  <button key={k} className={"kf-diffbtn"+(diff===k?" on":"")} aria-pressed={diff===k} onClick={()=>setDiff(k)} title={`At least ${p.attempts} tries, at most ${Math.round(p.errorRate*100)}% misses, typical time ${p.latMedian/1000} seconds or less`}>
                     <span className="kf-diffbtn-label">{p.label}</span>
                     <span className="kf-diffbtn-blurb">{p.blurb}</span>
                   </button>
                 );
               })}
             </div>
-            <p className="kf-dim" style={{margin:".35rem 0 .9rem"}}>How strict the "mastered" gate is for each symbol. Changing this re-evaluates your tier instantly — no progress lost.</p>
-            <label className="kf-toggle"><input type="checkbox" checked={autoAdvance} onChange={e=>setAutoAdvance(e.target.checked)}/> Auto-advance level <strong>{autoAdvance?"on":"off"}</strong></label>
-            <p className="kf-dim" style={{margin:".25rem 0 .9rem"}}>When you cross T2 you graduate Words → Phrases; T3 graduates to Lines. You can always pick the level yourself — manual choice wins.</p>
+            <p className="kf-dim" style={{margin:".35rem 0 .9rem"}}>A symbol counts as mastered after enough tries, few misses and a quick reach. This sets how strict that is. You can change it anytime and keep your progress.</p>
+            <label className="kf-toggle"><input type="checkbox" checked={autoAdvance} onChange={e=>setAutoAdvance(e.target.checked)}/> Move up levels for me <strong>{autoAdvance?"on":"off"}</strong></label>
+            <p className="kf-dim" style={{margin:".25rem 0 .9rem"}}>At tier 2 you move from Words to Phrases, and at tier 3 to Lines. You can still pick any level yourself.</p>
             <label className="kf-toggle"><input type="checkbox" checked={relaxOn} onChange={e=>setRelaxOn(e.target.checked)}/> Breathing breaks <strong>{relaxOn?"on":"off"}</strong></label>
-            <p className="kf-dim">A gentle 3-breath reset when it senses tension or hesitation — never from typing fast. Visual only; turn it off to never be interrupted.</p>
+            <p className="kf-dim">Offers three slow breaths after a run of misses or long pauses, never for typing fast, and five when a sketch is finished.</p>
             {relaxOn&&<>
               <label style={{fontSize:".85rem"}}>How often: <strong style={{color:"var(--accent-d)"}}>{sensLabel}</strong></label>
-              <input type="range" min="0" max="1" step="0.05" value={sens} onChange={e=>setSens(parseFloat(e.target.value))}/>
+              <input type="range" aria-label="How often breathing breaks appear" min="0" max="1" step="0.05" value={sens} onChange={e=>setSens(parseFloat(e.target.value))}/>
               <div className="kf-slabels"><span>rarely</span><span>eager</span></div>
             </>}
-            {garden.lastVisit&&<p className="kf-dim" style={{margin:".5rem 0 0",fontSize:".72rem"}}>Garden last checked on {garden.lastVisit} — visitor sightings refresh once per calendar day.</p>}
-            <button className="kf-reset" onClick={resetAll}>Reset progress &amp; settings</button>
+            {garden.lastVisit&&<p className="kf-dim" style={{margin:".5rem 0 0"}}>Garden last checked on {garden.lastVisit}. New visitors can arrive once a day.</p>}
+            <button className="kf-reset" onClick={resetAll}>{askReset?"Press again to erase everything":<>Reset progress &amp; settings</>}</button>
           </div>
         </div>
       )}
@@ -1566,19 +1705,7 @@ function App(){
               : <Drill stats={stats} record={record} addProgress={addProgress} addGrowth={addGrowth} onBreathe={triggerBreathe} focusKeys={focusKeys} clearFocus={clearFocus} voiceOn={voiceOn} sketch={sketch} onSave={saveSketch} onDiscard={discardSketch}/>}
         </main>
       </div>
-      <footer className="kf-footer">
-        <div className="kf-footer-kits">
-          <span className="kf-footer-kits-label">Test what you're learning → Skill by Skill</span>
-          <div className="kf-footer-kits-row">
-            {[["SQL","sql"],["Excel","excel"],["Python","python"],["Tableau","tableau"],["Stats","stats"],["Power BI","powerbi"]].map(([label,slug])=>(
-              <a key={slug} className="kf-footer-kit" href={"https://michaelnocito.github.io/analyst-prep-kit/"+slug+"/"} target="_blank" rel="noopener">{label}</a>
-            ))}
-            <a className="kf-footer-kit kf-footer-kit-hub" href="https://michaelnocito.github.io/analyst-prep-kit/" target="_blank" rel="noopener">All kits ↗</a>
-          </div>
-        </div>
-        <a className="kf-footer-link" href="https://michaelnocito.github.io/" target="_blank" rel="noopener">More tools by Michael Nocito →</a>
-        {window.snNav&&<div className="kf-sitenav" dangerouslySetInnerHTML={{__html:window.snNav()}}/>}
-      </footer>
+      <SiteFoot/>
     </div>
   );
 }
@@ -1626,12 +1753,12 @@ function ProgressRail({stats,attempts,sketch,streak,onFocus,onSave,onDiscard,tie
         <div className="kf-streak">
           <span className="kf-streak-num">{streak.streak||1}</span>
           <span className="kf-streak-txt">
-            {streak.streak>1 ? <>Welcome back — <b>{streakWord}</b>.</> : <>Good to see you. Showing up is the whole game.</>}
+            {streak.streak>1 ? <>Welcome back. <b>{streakWord}</b>.</> : <>Good to see you. A few minutes is plenty.</>}
             {streak.days>1 && <> {streak.days} days · {streak.sessions} sessions{finished.length>0?` · ${finished.length} ${finished.length===1?"sketch":"sketches"}`:""}.</>}
           </span>
         </div>
       )}
-      <div className="kf-tier-badge" title={`Tier ${tierShown.id} — ${tierShown.blurb}`}>
+      <div className="kf-tier-badge" title={`Tier ${tierShown.id}: ${tierShown.blurb}`}>
         <div className="kf-tier-head">
           <span className="kf-tier-eyebrow">Your skill tier{fieldLabel?` · ${fieldLabel}`:""}</span>
           <span className="kf-tier-num">T{tierShown.id}</span>
@@ -1641,19 +1768,19 @@ function ProgressRail({stats,attempts,sketch,streak,onFocus,onSave,onDiscard,tie
         {nextTier && (
           <>
             <div className="kf-tier-bar"><i style={{width:Math.round(toNextPct*100)+"%"}}/></div>
-            <div className="kf-tier-next">→ <b>T{nextTier.id} {nextTier.name}</b> at {Math.round(nextTier.threshold*100)}% mastered</div>
+            <div className="kf-tier-next">Next: <b>tier {nextTier.id}, {nextTier.name}</b>, at {Math.round(nextTier.threshold*100)}% mastered</div>
           </>
         )}
         {!nextTier && <div className="kf-tier-next" style={{color:"var(--good)"}}>✓ Full set mastered for this field.</div>}
       </div>
-      <Collapsible title="Your most-missed keys" defaultOpen={true} subtitle={attempts===0?null:missed.length>0?`${missed.length} ${missed.length===1?"key":"keys"} fumbled`:"clean so far"}>
+      <Collapsible title="Your most-missed keys" defaultOpen={true} subtitle={attempts===0?null:missed.length>0?`${missed.length} ${missed.length===1?"key":"keys"} to work on`:"clean so far"}>
         {attempts===0
-          ? <p className="kf-dim" style={{margin:0}}>No keystrokes yet. Start the warm-up — the keys you fumble surface here, with a button to drill just those.</p>
+          ? <p className="kf-dim" style={{margin:0}}>No keystrokes yet. Start the warm-up. The keys you miss most show up here, with a button to drill just those.</p>
           : missed.length>0
             ? <>
                 <div className="kf-missed">
                   {missed.map(m=>(
-                    <div key={m.ch} className="kf-missed-row" title={`${m.st.errors} misses in ${m.st.attempts} tries — ${m.where}`}>
+                    <div key={m.ch} className="kf-missed-row" title={`${m.st.errors} misses in ${m.st.attempts} tries. ${m.where}`}>
                       <code className="kf-missed-ch">{m.ch}</code>
                       <span className="kf-missed-bar"><i style={{width:Math.max(6,Math.round(m.miss*100))+"%"}}/></span>
                       <span className="kf-missed-pct">{Math.round(m.miss*100)}%</span>
@@ -1662,10 +1789,10 @@ function ProgressRail({stats,attempts,sketch,streak,onFocus,onSave,onDiscard,tie
                 </div>
                 <button className="kf-drillthese" onClick={()=>onFocus(focusSet)}>Drill just these {focusSet.map(c=><code key={c}>{c}</code>)} →</button>
               </>
-            : <p className="kf-dim" style={{margin:0}}>Clean so far — nothing's tripping you up. Keep going.</p>}
+            : <p className="kf-dim" style={{margin:0}}>No repeat misses so far. Keep going.</p>}
       </Collapsible>
       {attempts>0&&(
-        <Collapsible title="Accuracy per key" subtitle="heatmap">
+        <Collapsible title="Accuracy per key" subtitle="greener means fewer misses">
           <Heatmap stats={stats}/>
         </Collapsible>
       )}
@@ -1686,9 +1813,9 @@ function Heatmap({stats}){
         return (
           <div key={s.ch} className="kf-cell"
             style={{background:acc===null?"var(--sheet-head)":`hsl(${hue},48%,${90-acc*8}%)`,borderColor:acc===null?"var(--line)":`hsl(${hue},42%,${80-acc*8}%)`}}
-            title={acc===null?"untouched":`${Math.round(acc*100)}% · ${ml}ms · ${st.attempts} hits`}>
+            title={acc===null?"Not tried yet":`${Math.round(acc*100)}% right, ${(ml/1000).toFixed(1)} seconds on average, ${st.attempts} tries`}>
             <span className="kf-cell-ch">{s.ch}</span>
-            <span className="kf-cell-meta">{acc===null?"—":`${Math.round(acc*100)}%`}</span>
+            <span className="kf-cell-meta">{acc===null?"new":`${Math.round(acc*100)}%`}</span>
           </div>
         );})}
     </div>
@@ -1708,8 +1835,8 @@ function KeyboardDiagram({target,wrongKey}){
       <div style={{display:"inline-block",minWidth:440}}>
         {KROWS.map((row)=>(
           <div key={row.row} className="kf-krow" style={{justifyContent:"flex-start",paddingLeft:OFFSETS[row.row]}}>
-            {row.row===2&&<div className="kf-key wide" style={{fontSize:9,color:"var(--dim)"}}>Caps</div>}
-            {row.row===3&&<div className={"kf-key wide"+(needsShift?" target-shift":"")} style={{fontSize:9}}>Shift</div>}
+            {row.row===2&&<div className="kf-key wide" style={{fontSize:11,color:"var(--dim)"}}>Caps</div>}
+            {row.row===3&&<div className={"kf-key wide"+(needsShift?" target-shift":"")} style={{fontSize:11}}>Shift</div>}
             {row.keys.map(k=>{
               const isTarget=tKey&&k.k===tKey&&!(!needsShift&&k.s&&k.s===target.ch); // main highlight
               // For `physKey` highlight, we match the raw base key regardless of shift
@@ -1723,12 +1850,12 @@ function KeyboardDiagram({target,wrongKey}){
                 </div>
               );
             })}
-            {row.row===2&&<div className="kf-key wide" style={{fontSize:9,color:"var(--dim)"}}>Enter</div>}
-            {row.row===0&&<div className="kf-key xwide" style={{fontSize:9,color:"var(--dim)"}}>Back</div>}
+            {row.row===2&&<div className="kf-key wide" style={{fontSize:11,color:"var(--dim)"}}>Enter</div>}
+            {row.row===0&&<div className="kf-key xwide" style={{fontSize:11,color:"var(--dim)"}}>Back</div>}
           </div>
         ))}
         <div className="kf-krow" style={{paddingLeft:120}}>
-          <div className={"kf-key spc"+(tKey===" "?" target":wrongKey===" "?" wrong":"")}><span className="kf-base" style={{fontSize:8,letterSpacing:2}}>SPACE</span></div>
+          <div className={"kf-key spc"+(tKey===" "?" target":wrongKey===" "?" wrong":"")}><span className="kf-base" style={{fontSize:11,letterSpacing:1}}>SPACE</span></div>
         </div>
       </div>
     </div>
@@ -1796,6 +1923,7 @@ function Drill({stats,record,addProgress,addGrowth,onBreathe,focusKeys,clearFocu
     shownAt.current=performance.now();
     const onKey=e=>{
       if(e.metaKey||e.ctrlKey||e.altKey)return;
+      if(e.target&&e.target.closest&&e.target.closest(".kf-settings,.kf-welcome,.sn-foot"))return;
       if(e.key.length!==1)return;
       e.preventDefault();
       const lat=performance.now()-shownAt.current;
@@ -1810,8 +1938,8 @@ function Drill({stats,record,addProgress,addGrowth,onBreathe,focusKeys,clearFocu
       }
       else{
         const h=diagnose(target.ch,e.key);setHint(h);
-        if(h)speak(h);  // voice coaching  // voice coaching: "you hit A — colon is up and to the right" — uses natural defaults
-        const wrongPhys=(SYM_BY_CH[e.key]?SYM_BY_CH[e.key].physKey:e.key.toLowerCase());
+        if(h)speak(h);  // voice coaching, for example "You hit a. The : key is up and to the right"
+        const wrongPhys=POS[e.key]?POS[e.key].base:e.key.toLowerCase();
         setWrongKey(wrongPhys);setTimeout(()=>setWrongKey(null),700);
         streak.current=0;
       }
@@ -1822,7 +1950,7 @@ function Drill({stats,record,addProgress,addGrowth,onBreathe,focusKeys,clearFocu
     return ()=>window.removeEventListener("keydown",onKey);
   },[target,record,next,report,addProgress]);
   return (
-    <section className="kf-card kf-fade kf-center">
+    <section className="kf-card kf-fade kf-center" aria-label="Drill keys">
       <Celebrate trigger={cel} level={celLvl}/>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",width:"100%",marginBottom:".3rem",flexWrap:"wrap",gap:".4rem"}}>
         {focus
@@ -1830,7 +1958,7 @@ function Drill({stats,record,addProgress,addGrowth,onBreathe,focusKeys,clearFocu
           : <p className="kf-dim" style={{margin:0}}>{intro.current>=SYMBOLS.length?"All keys in play":`Building up · ${intro.current}/${SYMBOLS.length} keys`}</p>}
         <p className="kf-counter" style={{margin:0}}><b>{ks}</b> keys this session</p>
       </div>
-      {isNew&&!focus&&<span className="kf-newkey">New key — take it slow</span>}
+      {isNew&&!focus&&<span className="kf-newkey">New key. Take it slow.</span>}
       <div className="kf-place">
         <p className="kf-place-where">{target.where}</p>
         <p className="kf-place-finger">{target.finger}</p>
@@ -1874,6 +2002,7 @@ function Snippet({record,addProgress,addGrowth,onBreathe,voiceOn,sketch,onSave,o
   useEffect(()=>{
     const onKey=e=>{
       if(e.metaKey||e.ctrlKey||e.altKey)return;
+      if(e.target&&e.target.closest&&e.target.closest(".kf-settings,.kf-welcome,.sn-foot"))return;
       if(e.key.length!==1)return;
       e.preventDefault();
       const want=snip.text[pos];
@@ -1909,20 +2038,20 @@ function Snippet({record,addProgress,addGrowth,onBreathe,voiceOn,sketch,onSave,o
     return {ch:wantCh,physKey:wantCh.toLowerCase(),shift:false};
   },[wantCh]);
   return (
-    <section className="kf-card kf-fade">
+    <section className="kf-card kf-fade" aria-label="Type code">
       <Celebrate trigger={cel} level={celLvl}/>
       <div className="kf-tracks" style={{marginBottom:".4rem"}}>
         <span className="kf-tracks-label">Level</span>
-        {LEVELS.map(l=><button key={l} className={l===level?"on":""} onClick={()=>setLevel(l)} title={l==="Words"?"Single tokens (easiest)":l==="Phrases"?"Mid-length expressions":"Full statements"}>{l}</button>)}
+        {LEVELS.map(l=><button key={l} className={l===level?"on":""} aria-pressed={l===level} onClick={()=>setLevel(l)} title={l==="Words"?"Single tokens (easiest)":l==="Phrases"?"Mid-length expressions":"Full statements"}>{l}</button>)}
       </div>
       <div className="kf-tracks">
         <span className="kf-tracks-label">Track</span>
-        {TRACKS.map(t=><button key={t} className={t===track?"on":""} onClick={()=>setTrack(t)}>{t}</button>)}
+        {TRACKS.map(t=><button key={t} className={t===track?"on":""} aria-pressed={t===track} onClick={()=>setTrack(t)}>{t}</button>)}
       </div>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:".25rem",flexWrap:"wrap",gap:".4rem"}}>
-        <p className="kf-dim" style={{margin:0}}>Type every character including closers — like a real terminal. <code>{snip.track}</code></p>
+        <p className="kf-dim" style={{margin:0}}>Type every character, closing brackets and quotes included. <code>{snip.track}</code></p>
         <span style={{display:"flex",alignItems:"center",gap:".6rem"}}>
-          <button className="kf-shuffle" onClick={()=>loadNext()} title="Skip to a different line in this track, no penalty">🔀 Try another</button>
+          <button className="kf-shuffle" onClick={()=>loadNext()} title="Skip to a different line in this track">Try another</button>
           <p className="kf-counter" style={{margin:0}}><b>{ks}</b> keys this session</p>
         </span>
       </div>
@@ -2016,15 +2145,15 @@ function BreatheOverlay({onClose,cycles=3}){
   const scale=phase==="in"?1.15:phase==="prep"?0.42:done?0.95:0.55;
   const dur=phase==="in"?BREATHE_IN:phase==="prep"?BREATHE_PREP:BREATHE_OUT;
   return (
-    <div className="kf-relax" onClick={onClose}>
+    <div className="kf-relax" role="dialog" aria-label="Breathing break" onClick={onClose}>
       {phase==="prep"&&<p className="kf-bcount">Get ready · {cycles} slow breaths</p>}
       {(phase==="in"||phase==="out")&&<p className="kf-bcount">Breath {count} of {cycles}</p>}
       <div className="kf-borb" style={{transform:`scale(${scale})`,transitionDuration:dur+"ms"}}/>
       <p>{done?"Nice.":phase==="prep"?"Prepare to breathe in…":phase==="in"?"Deep breath in…":"…and slowly out"}</p>
       <p className="kf-dim">{done
         ? "Shoulders down, wrists floating. Carry on whenever you're ready."
-        : "Let your shoulders drop and your wrists float. Follow the circle — slow and easy."}</p>
-      <span className="kf-skip">tap anywhere to skip</span>
+        : "Let your shoulders drop and your wrists float. Follow the circle, slow and easy."}</p>
+      <button type="button" className="kf-skip" onClick={onClose}>Skip (or tap anywhere)</button>
     </div>
   );
 }
@@ -2032,45 +2161,42 @@ function BreatheOverlay({onClose,cycles=3}){
 /* ── Welcome / orientation (first visit; reopen via ?) ──
    North-Star principles from the Archaeology kits: orient first — what you do, what's next,
    what the result is, what you get — top-down and scannable, with one clear way to start. */
-// Features are rendered with the active template's label so the welcome is field-aware.
-const buildFeatures=(tpl)=>{
-  const fieldLabel = tpl ? tpl.label : "your field";
-  const exampleTrack = tpl && tpl.tracks && tpl.tracks[1] ? tpl.tracks[1] : "your tools";
-  return [
-    { ic:"⌘", name:"Pick your field", body:<>Pick from <b>Data & Analytics, General, Healthcare, Software / Web, Cybersecurity, or Finance</b> — each field practices the symbols you actually type. Switch anytime by clicking the field name in the top bar. <span className="kf-feat-step">You get:</span> a trainer tuned to the work in front of you, not a generic one.</> },
-    { ic:"=",  name:"Drill the symbols", body:<>Warm up on one symbol at a time, easiest first, with a finger hint + on-screen keyboard showing where your finger goes. The order quietly adapts to the keys you fumble. <span className="kf-feat-step">You get:</span> the awkward reaches stop feeling awkward.</> },
-    { ic:"{}", name:"Type real "+fieldLabel+" snippets", body:<>Real text from {fieldLabel} — start with single <b>words</b>, graduate to <b>phrases</b>, then full <b>lines</b>. Switch tracks ({exampleTrack}, etc.) anytime. <span className="kf-feat-step">You get:</span> the patterns feel familiar under your fingers.</> },
-    { ic:"✎",  name:"Watch a sketch appear", body:<>Each clean line quietly draws a little picture next to the keys. Finish one in ~5 minutes, then save it or delete it. <span className="kf-feat-step">You get:</span> a calm, growing reward for showing up.</> },
-    { ic:"❀",  name:"Grow a biodiversity garden", body:<>Clean drill streaks and snippet completions grow a garden. Unlock wildflowers → birdbath → bee house → bug hotel → berry shrubs → native oak → bat house → certified habitat. Each step brings real wildlife and a real ecology fact. <span className="kf-feat-step">Nothing wilts</span> — it'll wait for you between sessions.</> },
-    { ic:"♪",  name:"Optional gentle sound", body:<>Soft musical key feedback and a low flow pad that swells as you find a rhythm. <span className="kf-feat-step">Off by default</span> — tap <code>♪</code> anytime to turn it on.</> },
-    { ic:"~",  name:"Breathing breaks", body:<>If it senses tension or hesitation (never speed), it offers <b>three slow breaths</b> to loosen your shoulders. On by default; tune it or switch it off in <code>⚙</code>.</> },
-    { ic:"⬇",  name:"Install it on your desktop", body:<>Want it on your taskbar? In Chrome or Edge, click the <b>Install app</b> pill in the top bar (or the install icon in your address bar). Keygarden becomes a real Start Menu shortcut, runs in its own window, and works offline.</> },
-  ];
-};
+// The pictures come from the page CSS (.kf-feat:nth-child). `tpl` is null until a field is picked,
+// so every line has to read well both with and without a field name.
+const buildFeatures=(tpl)=>[
+  { name:"Pick your field", body:<>Choose <b>Data & Analytics, General, Healthcare, Software / Web Dev, Cybersecurity / IT or Finance / Accounting</b>. Each one drills the symbols that field types most. Switch anytime from the field name in the top bar.</> },
+  { name:"Drill the symbols", body:<>Warm up on one symbol at a time, easiest first. A finger hint and an on-screen keyboard show the reach, and the keys you miss come back more often.</> },
+  { name:"Type real snippets", body:<>{tpl?<>Short, real lines from the <b>{tpl.label}</b> set.</>:<>Short, real lines from your field.</>} Start with single <b>words</b>, move to <b>phrases</b>, then full <b>lines</b>.{tpl&&tpl.tracks.length>2?<> Or stay on one track, such as {tpl.tracks[1]} or {tpl.tracks[2]}.</>:null}</> },
+  { name:"Watch a sketch appear", body:<>Every key you press draws a bit more of a small picture beside the keyboard. One takes about five minutes. Then you save it or delete it, and a new one starts.</> },
+  { name:"Grow a biodiversity garden", body:<>Twelve clean keys in a row, or one snippet with no misses, adds growth. Wildflowers come first, then a birdbath, a bee house, a bug hotel, berry shrubs, a native oak, a bat house and a certified habitat. Each brings visitors and a fact. Nothing wilts between visits.</> },
+  { name:"Optional gentle sound", body:<>Soft notes as you type. Sound starts off. Press the music note in the top bar to turn it on.</> },
+  { name:"Breathing breaks", body:<>After a run of misses or long pauses, Keygarden can offer three slow breaths. This starts off too. Turn it on in Settings, or press the leaf in the top bar anytime.</> },
+  { name:"Install it on your computer", body:<>In Chrome or Edge, use <b>Install app</b> in the top bar or the install icon in the address bar. Keygarden then opens in its own window and works offline.</> },
+];
 function Welcome({onStart,onClose,muted,hasField,fieldLabel,tpl}){
   const features = buildFeatures(tpl);
   return (
     <div className="kf-welcome-backdrop" onClick={e=>{if(e.target===e.currentTarget)onClose();}}>
-    <div className="kf-welcome">
+    <div className="kf-welcome" role="dialog" aria-label="Welcome to Keygarden">
       <div className="kf-welcome-head">
         <div>
           <h2>Welcome to Keygarden</h2>
-          <p className="kf-welcome-sub">typing practice for the symbols your field actually runs on — slow, relaxed, repeated</p>
+          <p className="kf-welcome-sub">Typing practice for the symbols your field runs on. Slow, relaxed, repeated.</p>
         </div>
-        <button className="kf-welcome-x" onClick={onClose}>Skip ✕</button>
+        <button className="kf-welcome-x" onClick={onClose}>Skip</button>
       </div>
-      <p className="kf-premise">A calm place to drill the brackets, braces, operators, and punctuation that slow you down — tuned to {hasField?<>your <b>{fieldLabel}</b> work</>:<b>the field you pick</b>}. <b>No timer, no score, nothing to fail</b> — a few quiet minutes, most days, is the whole method. Here's what's inside:</p>
+      <p className="kf-premise">A calm place to practice the brackets, symbols and punctuation that slow you down, set up for {hasField?<b>{fieldLabel}</b>:<b>the field you pick</b>}. <b>No countdown, no grades, nothing to fail.</b> A few quiet minutes, most days, is the whole method. Here's what's inside:</p>
       <div className="kf-feats">
         {features.map((f,i)=>(
           <div className="kf-feat" key={i}>
-            <span className="kf-feat-ic">{f.ic}</span>
-            <div className="kf-feat-b"><h4>{f.name}</h4><p>{f.body}</p></div>
+            <span className="kf-feat-ic" aria-hidden="true"/>
+            <div className="kf-feat-b"><h3>{f.name}</h3><p>{f.body}</p></div>
           </div>
         ))}
       </div>
       <div className="kf-welcome-cta">
-        <button className="kf-start" onClick={onStart}>{hasField?"Start the warm-up →":"Pick your field →"}</button>
-        <span>{hasField?<>New here? The warm-up is the gentlest way in.{muted?" Sound is off — tap ♪ to add it.":""}</>:<>You can switch fields anytime from the top bar.</>}</span>
+        <button className="kf-start" onClick={onStart}>{hasField?"Start the warm-up":"Pick your field"}</button>
+        <span>{hasField?<>New here? The warm-up is the gentlest way in.{muted?" Sound is off to start.":""}</>:<>You can switch fields anytime from the top bar.</>}</span>
       </div>
     </div>
     </div>
@@ -2127,8 +2253,8 @@ function LiveSketch({sketch,onSave,onDiscard,inline}){
           ):(
             <>
               <div className="kf-sketch-prog"><i style={{width:Math.round(frac*100)+"%"}}/></div>
-              {!inline&&<p className="kf-dim">{near?"Almost there — a few more keystrokes finish it.":n>0?`${n} ${n===1?"sketch":"sketches"} saved · type to draw`:"Type to draw — each keystroke unfolds the line."}</p>}
-              {inline&&<p className="kf-dim" style={{fontSize:".62rem",margin:0}}>{Math.round(frac*100)}%{n>0?` · ${n} saved`:""}</p>}
+              {!inline&&<p className="kf-dim">{near?"Almost there. A few more keys finish it.":n>0?`${n} ${n===1?"sketch":"sketches"} saved · type to draw`:"Type to draw. Each key adds to the line."}</p>}
+              {inline&&<p className="kf-dim" style={{fontSize:".8rem",margin:0}}>{Math.round(frac*100)}%{n>0?` · ${n} saved`:""}</p>}
             </>
           )}
         </div>
@@ -2141,10 +2267,10 @@ function LiveSketch({sketch,onSave,onDiscard,inline}){
 function GardenUnlockToast({step,onClose}){
   useEffect(()=>{const t=setTimeout(onClose,6500);return()=>clearTimeout(t);},[onClose]);
   return(
-    <div className="kf-unlock-toast" onClick={onClose}>
-      <p className="kf-unlock-head">{step.emoji} Your garden is ready for {step.name}!</p>
-      <p className="kf-unlock-body">Keep typing — it'll keep growing.</p>
-      <p className="kf-unlock-fact">"{step.fact}"</p>
+    <div className="kf-unlock-toast" role="status" onClick={onClose}>
+      <p className="kf-unlock-head"><Pic n={step.pic} size={34}/> New in your garden: {step.name}</p>
+      <p className="kf-unlock-body">Open Garden to see it.</p>
+      <p className="kf-unlock-fact">{step.fact}</p>
     </div>
   );
 }
@@ -2156,7 +2282,7 @@ function GFlower({x,y,color,h=24,size=1,onClick,animKey=0}){
   return(
     <g transform={`translate(${x},${y})`} onClick={onClick} style={{cursor:onClick?"pointer":"default"}}>
       <g key={animKey} className={animKey?"kf-flower-sway":""}>
-        <line y1="0" y2={h} stroke="#4a7a3c" strokeWidth={1.5*size}/>
+        <line y1="0" y2={-h} stroke="#4a7a3c" strokeWidth={1.5*size}/>
         {pts.map(([px,py],i)=><circle key={i} cx={px} cy={-h+py} r={r} fill={color}/>)}
         <circle cy={-h} r={cr} fill="#ffeb3b"/>
       </g>
@@ -2164,7 +2290,7 @@ function GFlower({x,y,color,h=24,size=1,onClick,animKey=0}){
   );
 }
 
-// Grey silhouette of the next unlockable element so the user can see what's coming
+// Gray silhouette of the next unlockable element so the user can see what's coming
 function GardenGhost({unlocked}){
   const next=GARDEN_LADDER.find(l=>!unlocked.includes(l.id));
   if(!next)return null;
@@ -2393,24 +2519,24 @@ function TodaysVisitors({garden}){
   if(!picks.length){
     return (
       <div className="kf-visit-card kf-visit-empty">
-        <span className="kf-eyebrow">Today's visitors</span>
-        <p className="kf-dim" style={{margin:".3rem 0 0"}}>Nothing's stopped by yet today — keep building the habitat and something will.</p>
+        <h3 className="kf-h3">Today's visitors</h3>
+        <p className="kf-dim" style={{margin:".3rem 0 0"}}>No visitors yet today. New ones can arrive once a day.</p>
       </div>
     );
   }
   return (
     <div className="kf-visit-card">
-      <span className="kf-eyebrow">Today's visitors</span>
+      <h3 className="kf-h3">Today's visitors</h3>
       <div className="kf-visit-row">
         {picks.map(v=>{
           const isNew=newToday.includes(v.id);
-          const label=`${v.name}, a ${v.rarity} sighting. ${v.fact}${isNew?" First time you've spotted this one!":""}`;
+          const label=`${v.name}, ${v.rarity==="uncommon"?"an":"a"} ${v.rarity} sighting. ${v.fact}${isNew?" First time you've spotted this one!":""}`;
           return (
             <div key={v.id} className={"kf-visit-chip rarity-"+v.rarity} aria-label={label}>
               {isNew&&<span className="kf-visit-new">NEW</span>}
-              <span className="kf-visit-emoji" aria-hidden="true">{v.emoji}</span>
+              <Pic n={v.pic} size={44}/>
               <div>
-                <div className="kf-visit-name">{v.name}<span className="kf-rarity-tag">{v.rarity}</span></div>
+                <div className="kf-visit-name">{cap(v.name)}<span className="kf-rarity-tag">{v.rarity}</span></div>
                 <div className="kf-visit-fact">{v.fact}</div>
               </div>
             </div>
@@ -2426,7 +2552,7 @@ function FieldJournal({seen}){
   const complete=discovered>=VISITOR_TOTAL;
   return (
     <Collapsible title="Field Journal" subtitle={`${discovered}/${VISITOR_TOTAL} discovered`} defaultOpen={discovered>0}>
-      {complete&&<p style={{margin:"0 0 .6rem",fontSize:".8rem",fontWeight:700,color:"var(--good)"}}>🏅 Master Naturalist — you've spotted every species. New ones may still be added later.</p>}
+      {complete&&<p style={{margin:"0 0 .6rem",fontSize:".95rem",fontWeight:700,color:"var(--good)"}}>You've spotted every species in the journal.</p>}
       <div className="kf-journal-grid">
         {Object.entries(VISITOR_POOL).flatMap(([structId,list])=>list.map(v=>{
           const found=seenSet.has(v.id);
@@ -2434,13 +2560,13 @@ function FieldJournal({seen}){
           return (
             <div key={v.id} className={"kf-journal-entry"+(found?" found":"")+" rarity-"+v.rarity}
               tabIndex="0" role="group"
-              aria-label={found?`${v.name}, a ${v.rarity} species. ${v.fact}`:`Undiscovered species. ${hint}`}
+              aria-label={found?`${v.name}, ${v.rarity==="uncommon"?"an":"a"} ${v.rarity} species. ${v.fact}`:`Undiscovered species. ${hint}`}
               title={found?v.name:hint}>
-              <span className="kf-journal-emoji" aria-hidden="true">{found?v.emoji:"?"}</span>
-              <div className="kf-journal-name">{found?v.name:"???"}</div>
+              {found?<Pic n={v.pic} size={44}/>:<Pic n="locked" size={30} cls="dimmed"/>}
+              <div className="kf-journal-name">{found?cap(v.name):"Not seen yet"}</div>
               {found&&v.rarity!=="common"&&<span className="kf-rarity-tag">{v.rarity}</span>}
               {found&&<div className="kf-journal-fact">{v.fact}</div>}
-              {!found&&<div className="kf-journal-hint">🔒 {GARDEN_BY_ID[structId].name}</div>}
+              {!found&&<div className="kf-journal-hint">Look near {GARDEN_BY_ID[structId].name}</div>}
             </div>
           );
         }))}
@@ -2456,30 +2582,30 @@ function Garden({garden}){
   const prog=next?Math.min(1,(growth-prevThresh)/Math.max(1,next.threshold-prevThresh)):1;
   return(
     <section className="kf-card kf-fade kf-garden-wrap">
-      <div className="kf-eyebrow">Your garden</div>
+      <h2>Your garden</h2>
       <GardenScene unlocked={unlocked}/>
       <TodaysVisitors garden={garden}/>
       {next?(
         <div className="kf-garden-prog-wrap">
           <div className="kf-garden-progbar"><i style={{width:Math.round(prog*100)+"%"}}/></div>
-          <span className="kf-garden-next-label">→ {next.name}</span>
+          <span className="kf-garden-next-label">Next: {next.name}</span>
         </div>
       ):(
-        <p style={{marginTop:".4rem",fontSize:".8rem",color:"var(--good)",fontWeight:700}}>🏆 Fully certified wildlife habitat — congratulations.</p>
+        <p style={{marginTop:".4rem",fontSize:".95rem",color:"var(--good)",fontWeight:700}}>Every part of the habitat is in place. Congratulations.</p>
       )}
       {unlocked.length===0&&(
-        <p className="kf-garden-empty">Your garden is bare soil and possibility.<br/><span style={{fontSize:".76rem"}}>Each clean drill streak or snippet adds growth. Nothing wilts — it'll wait for you.</span></p>
+        <p className="kf-garden-empty">Bare soil for now.<br/>Twelve clean keys in a row, or one snippet with no misses, adds growth. Nothing wilts between visits.</p>
       )}
       <div className="kf-garden-ladder">
         {GARDEN_LADDER.map(l=>{
           const st=unlocked.includes(l.id)?"done":next&&next.id===l.id?"next":"locked";
           return(
             <div key={l.id} className={"kf-ladder-step "+st}>
-              <span className="kf-ladder-ic">{l.emoji}</span>
+              <Pic n={l.pic} size={34} cls={st==="locked"?"dimmed":""}/>
               <div>
-                <span className="kf-ladder-name">{st==="done"?"✓ ":""}{l.name}</span>
+                <span className="kf-ladder-name">{st==="done"?"✓ ":""}{cap(l.name)}</span>
                 {st==="done"&&<p className="kf-ladder-fact">{l.fact}</p>}
-                {st==="next"&&<p className="kf-ladder-fact">Coming next — keep typing.</p>}
+                {st==="next"&&<p className="kf-ladder-fact">Coming next as you practice.</p>}
               </div>
             </div>
           );
@@ -2497,15 +2623,16 @@ function Picker({onPick,current,onCancel}){
   return (
     <section className="kf-card kf-fade">
       {current&&onCancel&&(
-        <button className="kf-picker-back" onClick={onCancel}>← Keep {TPL_BY_ID[current]?TPL_BY_ID[current].label:"current field"}</button>
+        <button className="kf-picker-back" onClick={onCancel}>Keep {TPL_BY_ID[current]?TPL_BY_ID[current].label:"current field"}</button>
       )}
-      <h2 style={{margin:"0 0 .35rem",fontSize:"1.5rem"}}>{current?"Switch field":"Pick your field"}</h2>
-      <p className="kf-dim" style={{fontSize:".88rem",margin:"0 0 1.1rem",maxWidth:"560px"}}>
-        Keygarden grows your typing for the symbols your field actually runs on. {current?"Switching keeps each field's stats separate — your garden and sketches stay shared.":"Pick one to start — you can switch anytime by clicking the field name in the top bar."}
+      <h2>{current?"Switch field":"Pick your field"}</h2>
+      <p className="kf-dim" style={{fontSize:"1rem",margin:"0 0 1.1rem",maxWidth:"560px"}}>
+        Each field drills the symbols it types most. {current?"Your progress is kept for each field. Your garden and sketches are shared.":"Pick one to start. You can switch anytime from the field name in the top bar."}
       </p>
       <div className="kf-pickergrid">
         {TEMPLATES.map(t=>(
           <button key={t.id} className={"kf-pickbtn"+(t.id===current?" current":"")} onClick={()=>onPick(t.id)}>
+            <span className="kf-tile" aria-hidden="true"><Pic n={t.pic} size={38}/></span>
             <span className="kf-pickbtn-label">{t.label}</span>
             <span className="kf-pickbtn-blurb">{t.blurb}</span>
             <span className="kf-pickbtn-syms">{t.symbols.slice(0,8).map(s=>s.ch).join(" ")}</span>
@@ -2547,7 +2674,9 @@ ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
     });
   }
 </script>
-<script>window.SITE_NAV = {crumb:['Michael Nocito','https://michaelnocito.github.io/','Keygarden']};</script>
+<script>window.SITE_NAV = {crumb:['Michael Nocito','https://michaelnocito.github.io/','Keygarden'],
+  links:[['Home','https://michaelnocito.github.io/'],['Privacy','https://michaelnocito.github.io/privacy.html'],['Contact','https://michaelnocito.github.io/analyst-prep-kit/contact.html'],['References','https://michaelnocito.github.io/references/']],
+  legal:'Names and data are made up. © 2026 Michael Nocito · Keygarden v4 · Pictures: Fluent Emoji by Microsoft (MIT)'};</script>
 <script>
 /* site-standards plain v01 (2026-12-01): breadcrumb + site nav with Privacy choices for non-Candy pages.
    Page sets window.SITE_NAV = {crumb:[label, href, current], links:[[label, href], ...], privacy:url, legal:'line'} first.
@@ -2573,7 +2702,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
       '<button type="button" class="sn-switch" role="switch" data-sn="ga" aria-checked="' + !gaOff() + '"><span>Count my visits</span><span class="sn-knob" aria-hidden="true"></span></button>' +
       '<p>This choice applies on this device to every page of the site, starting with the next page you open. See the <a href="' + esc(PRIV) + '">privacy policy</a>.</p>' +
       '<p class="sn-live" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p></div>' +
-      '<p class="sn-legal">' + esc(cfg.legal || 'Free to use. © 2026 Michael Nocito') + '</p></div>';
+      '<p class="sn-legal">' + esc(cfg.legal || '© 2026 Michael Nocito') + '</p></div>';
   }
   window.snCrumb = crumb; window.snNav = nav;
   document.addEventListener('click', function (e) {

@@ -27,7 +27,7 @@ LICENSE
 
 **Edit `index.html` only.** `keygarden-offline.html` is built from it — never edit the offline file by hand, or your change will be lost on the next build.
 
-**Drill orientation + focus.** Each `SYMBOLS` entry has a `where` field (row + landmark, e.g. "Top number row, above the 3 — with Shift"); the drill shows it **big, above the symbol**, with a calming lead line. **Progress** ranks the most-missed keys (`attempts >= 3 && errors > 0`, by miss rate) and a **"Drill just these"** button calls `onFocus(chars)` → App `focusKeys` → `Drill` practices only those (no warm-up, weighted toward the weaker ones); "drill all keys" clears it.
+**Drill orientation + focus.** Each `SYMBOLS` entry has a `where` field (row + landmark, e.g. "Top number row, on the 3 key, with Shift"); the drill shows it **big, above the symbol**, with a calming lead line. **Progress** ranks the most-missed keys (`attempts >= 3 && errors > 0`, by miss rate) and a **"Drill just these"** button calls `onFocus(chars)` → App `focusKeys` → `Drill` practices only those (no warm-up, weighted toward the weaker ones); "drill all keys" clears it.
 
 ## Make a change
 
@@ -43,7 +43,7 @@ A live drawing sits in the **progress rail** (`LiveSketch`) and unfolds as you t
 
 To add a drawing, append `{ name, d, accent:[{cx,cy,r,c}] }` to `SKETCHES` — keep `d` a mostly-continuous path inside the `0 0 120 120` viewBox, and keep accent colors **desaturated** so it reads as art-plus-a-hint. Keep the **hard design rules**: no timers, no grades, no decay, nothing to fail.
 
-**Art packs.** The same drawings render in a chosen style from the `PACKS` array — each pack is a small render config (`bg, ink, w, filter, ghost, accentOp, accentScale, accentSoft, stars`) applied by `SketchArt`. Filters live in `SketchDefs` (`kf-charcoal`, `kf-wet`, `kf-glow`, `kf-soft`). To add a pack, append one config and (if needed) one filter; the picker in settings and `keygarden.v1.pack` pick it up automatically. Packs are chosen for mass appeal + restorative "soft fascination" (charcoal, watercolor, abstract, celestial).
+**One look.** Sketches render as a single accent line over a faint outline (`SketchArt`, `LiveSketch`). The older art packs are gone.
 
 **Save / delete.** Reaching `STROKES_GOAL` sets `sketch.pending` (and pauses progress). An App effect pops a 5-cycle breathing break; once dismissed, `LiveSketch` shows the Save / Delete choice. Save pushes the index to `finished` and rolls to a new random drawing; Delete just rolls on.
 
@@ -67,7 +67,7 @@ Find the `SNIPPETS` array near the top and add entries:
 { track: "SQL", text: "SELECT col FROM t WHERE x = 1;" },
 ```
 
-Keep them **short** (one clause or line). `track` must be one of the existing tracks, or add a new one to the `TRACKS` array too. Brackets and quotes you open will auto-close in practice, so write the full, correct line — the app handles the closers.
+Keep them **short** (one clause or line). `track` must be one of the existing tracks, or add a new one to the `TRACKS` array too. Every character is typed by hand, closing brackets included.
 
 ## Build the offline file
 
@@ -89,14 +89,14 @@ node smoke.mjs           # tests index.html
 node smoke-offline.mjs   # tests keygarden-offline.html
 ```
 
-Both should report all checks passing. The smoke tests mount the app in jsdom, mock the Web Audio API, drive real keystroke events, and assert behavior: the warm-up starts on the easiest key, closers auto-fill, a clean line celebrates, the relax prompt doesn't fire on clean typing, progress persists, etc. **Run both before opening a PR.**
+Both should report all checks passing. The smoke tests mount the app in jsdom, mock the Web Audio API, drive real keystroke events, and assert behavior: the warm-up starts on the easiest key, closing brackets are typed by hand, a clean line celebrates, the relax prompt doesn't fire on clean typing, progress persists, etc. **Run both before opening a PR.**
 
 ## Style
 
 - Keep it dependency-free and single-file. Part of the point is that anyone can read the whole thing.
 - Keep feedback gentle. No harsh error sounds, no punishing UI, no per-keystroke fanfare — the calm tone is a design principle, not an accident.
 - Finger hints and spatial coaching assume US QWERTY; if you change them, note the layout.
-- The look follows Mike's **calm-analyst design system** (canonical: `spreadsheet-archaeology/DESIGN_SYSTEM.md`) — light theme, CSS variables on `#root`, soft cards, blue `--accent`, system-ui chrome with monospace only for code/keys. Stay on those tokens; don't reintroduce a bespoke palette.
+- The look is the soft modern style shared with Skill by Skill: Figtree, white background, flat rounded cards, one aqua `--accent`, monospace only for code and keys. Pictures are Fluent Emoji 3D objects in `assets/art/`, shown with `<Pic n="name"/>`. When you add one, also add its name to `ART` in `sw.js`.
 
 ## Reporting issues
 

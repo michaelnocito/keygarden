@@ -4,7 +4,7 @@
      New deploys appear on the next refresh — no manual cache clear, no incognito needed.
    - Versioned static assets (icons, manifest, CDN deps) → CACHE-FIRST with stale-while-revalidate.
    Bump CACHE when this file's logic changes; old caches are pruned on activate. */
-const CACHE = "keygarden-v3";
+const CACHE = "keygarden-v4";
 const SHELL = [
   "./",
   "./index.html",
@@ -14,6 +14,45 @@ const SHELL = [
   "./apple-touch-icon.png",
   "./favicon-32.png",
 ];
+// 3D pictures: cached best-effort, so one missing picture never blocks an update.
+const ART = [
+  "artist_palette",
+  "bar_chart",
+  "bat",
+  "bird",
+  "blossom",
+  "blueberries",
+  "butterfly",
+  "chipmunk",
+  "clipboard",
+  "compass",
+  "crescent_moon",
+  "cricket",
+  "deciduous_tree",
+  "dove",
+  "droplet",
+  "feather",
+  "fly",
+  "fox",
+  "frog",
+  "gear",
+  "herb",
+  "honeybee",
+  "keyboard",
+  "lady_beetle",
+  "laptop",
+  "leaf_fluttering_in_wind",
+  "locked",
+  "memo",
+  "money_bag",
+  "musical_note",
+  "owl",
+  "red_question_mark",
+  "seedling",
+  "sparkles",
+  "speech_balloon",
+  "trophy",
+].map((n) => "./assets/art/" + n + "_3d_v01.webp");
 const CDN = [
   "https://unpkg.com/react@18/umd/react.production.min.js",
   "https://unpkg.com/react-dom@18/umd/react-dom.production.min.js",
@@ -32,7 +71,7 @@ self.addEventListener("install", (event) => {
     const cache = await caches.open(CACHE);
     // SHELL must succeed; CDN entries best-effort (cache:"reload" forces a fresh copy past HTTP cache)
     await cache.addAll(SHELL.map((u) => new Request(u, { cache: "reload" })));
-    await Promise.all(CDN.map((u) => cache.add(u).catch(() => null)));
+    await Promise.all([...ART, ...CDN].map((u) => cache.add(u).catch(() => null)));
     self.skipWaiting();
   })());
 });
