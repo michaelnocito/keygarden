@@ -4,7 +4,7 @@
      New deploys appear on the next refresh — no manual cache clear, no incognito needed.
    - Versioned static assets (icons, manifest, CDN deps) → CACHE-FIRST with stale-while-revalidate.
    Bump CACHE when this file's logic changes; old caches are pruned on activate. */
-const CACHE = "keygarden-v4";
+const CACHE = "keygarden-v5";
 const SHELL = [
   "./",
   "./index.html",
@@ -30,28 +30,32 @@ const ART = [
   "cricket",
   "deciduous_tree",
   "dove",
-  "droplet",
   "feather",
   "fly",
+  "fountain",
   "fox",
   "frog",
   "gear",
   "herb",
   "honeybee",
+  "hut",
   "keyboard",
   "lady_beetle",
   "laptop",
   "leaf_fluttering_in_wind",
   "locked",
+  "loudspeaker",
   "memo",
   "money_bag",
   "musical_note",
   "owl",
   "red_question_mark",
   "seedling",
+  "soil",
   "sparkles",
-  "speech_balloon",
+  "sun",
   "trophy",
+  "wood",
 ].map((n) => "./assets/art/" + n + "_3d_v01.webp");
 const CDN = [
   "https://unpkg.com/react@18/umd/react.production.min.js",

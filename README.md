@@ -14,7 +14,7 @@ Want it as an app on your taskbar? Open the link in **Chrome or Edge**, then cli
 
 - **Drill keys**: keys are introduced a few at a time, easiest first. Each gets a little focused repetition, then the ones you miss come back more often. The key's place on the keyboard is written above it ("Top number row, on the 3 key, with Shift"), and a row of slots shows what you typed.
 - **Type code**: words, phrases and lines from the field you picked, grouped into tracks (for example SQL, Python and Excel, or Vitals, Meds and Notes). You type **every character, closing brackets and quotes included**.
-- **Progress rail** — always alongside your practice (a left rail on desktop, up top on a narrow window): your **return streak**, a status report of your **most-missed keys** (ranked by miss rate) with a **"Drill just these →"** button for a focused session, the live sketch, an accuracy heatmap, and your finished sketches.
+- **Progress rail** — always alongside your practice (a left rail on desktop, below it on a narrow window): your **return streak**, a status report of your **most-missed keys** (ranked by miss rate) with a **"Drill just these →"** button for a focused session, the live sketch, an accuracy heatmap, and your finished sketches.
 - **A live sketch**: a small line drawing grows with every key you press, more for a correct key and a little for a miss. One drawing takes about five minutes. Then you save it or delete it, and a new one starts.
 - **A growing wildlife garden**: twelve clean keys in a row, or one snippet with no misses, adds growth. Eight habitat parts unlock in order, from wildflowers to a certified habitat. Each day you visit, one or two species can stop by and join your **Field Journal** (24 species, each with a fact). Nothing wilts and nothing resets.
 
@@ -54,7 +54,7 @@ A realistic rhythm: ~5–10 minutes a day, most days, for two to three weeks. Th
 
 ## The sketch
 
-The sketch is the quiet payoff for practicing. It sits beside the on-screen keyboard: one continuous line on white. There is nothing to fail and nothing to chase:
+The sketch is the quiet payoff for practicing. It sits beside the on-screen keyboard: one rounded aqua line on a soft card. There is nothing to fail and nothing to chase:
 
 - **Practicing draws it.** Every key you press adds a bit of the line. Watch it fill in over a faint outline of where it is headed.
 - **Ten drawings.** A new one is picked at random each time.
@@ -78,7 +78,7 @@ What you type never leaves your device, and there are no accounts. The hosted pa
 
 ## Tech
 
-Single-file React (no build step). All audio is synthesized in the browser with the Web Audio API. The sketch and garden are inline SVG. The 3D pictures are Fluent Emoji by Microsoft (MIT, notice in `assets/art/`). Installable as a Progressive Web App for offline use.
+Single-file React (no build step). All audio is synthesized in the browser with the Web Audio API. The sketch is inline SVG. The garden is built from 3D pictures, which are Fluent Emoji by Microsoft (MIT, notice in `assets/art/`). Installable as a Progressive Web App for offline use.
 
 The look is the soft modern style shared with Skill by Skill: Figtree type, a white background, flat rounded cards and one aqua accent.
 
