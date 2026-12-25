@@ -10,8 +10,12 @@ const app = html.match(/<script type="text\/babel">([\s\S]*?)<\/script>/)[1];
 const block = (name) => { const m = html.match(new RegExp(`<!-- ${name}:start -->([\\s\\S]*?)<!-- ${name}:end -->`)); return m ? m[1] : ""; };
 const inlineArt = (text) => text.replace(/assets\/art\/([\w-]+_3d_v01\.webp)/g, (_, f) =>
   "data:image/webp;base64," + fs.readFileSync(`../assets/art/${f}`).toString("base64"));
-const smHead = inlineArt(block("soft-modern"));
+// No web font link in the offline file: it makes no network calls and uses the system font instead.
+const smHead = inlineArt(block("soft-modern")).replace(/<link [^>]*>/g, "");
 const smBody = block("soft-modern-js");
+// Pictures used by the components (<Pic n="..."/>): pass every one in as window.KG_ART.
+const names = [...new Set([...app.matchAll(/(?:pic:|<Pic n=)"([a-z_]+)"/g)].map((m) => m[1]))].sort();
+const art = JSON.stringify(Object.fromEntries(names.map((n) => [n, inlineArt(`assets/art/${n}_3d_v01.webp`)])));
 
 const compiled = Babel.transform(app, { presets: ["react"] }).code;
 fs.writeFileSync("./_compiled.js", compiled); // for node --check
@@ -24,14 +28,15 @@ const out = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Keygarden — symbol typing trainer (offline)</title>
-<style>${css}</style>
+<title>Keygarden: Symbol Typing Trainer (offline)</title>
+<style>${inlineArt(css)}</style>
 ${smHead}
 </head>
 <body>
 <div id="root"></div>
 <script>${react}</script>
 <script>${reactDom}</script>
+<script>window.KG_ART=${art};</script>
 <script>${compiled}</script>
 ${smBody}
 </body>

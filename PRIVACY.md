@@ -4,16 +4,17 @@ Plain-English explanation of exactly what Keygarden does and doesn't do. Read th
 
 ## What gets collected and sent to a server
 
-**Nothing.**
+**What you type: nothing.** The hosted page counts visits with **Google Analytics** (which page was opened, roughly where from, and the type of device and browser). It is never sent the keys you press or your progress.
 
-Keygarden has no server, no backend, no accounts, no analytics, no telemetry, no usage tracking, no error reporting service. Once your browser has loaded the page, the app does not make any network calls. (The published version on GitHub Pages loads React from a public CDN on first visit; everything else stays on your device. The offline build inlines React and makes zero network calls at all.)
+You can switch the visit count off with **Privacy choices** at the bottom of the page, or by opening the page with `?ga=off`. In the EEA, the UK and Switzerland, analytics storage is off by default. Keygarden has no accounts and no server of its own. The hosted page also loads React from a public CDN and its font from Google Fonts. The offline file has no analytics and makes no network calls.
 
 ## What gets stored, and where
 
 A single value in your own browser's **localStorage** under the key `keygarden.v1`. That value is a JSON blob holding:
 
 - Your per-symbol practice stats (attempts, misses, recent latencies)
-- Your art-pack and sensitivity settings
+- Your settings (field, level, mastery bar, breathing breaks)
+- Your garden and Field Journal
 - Your sketch progress and finished-drawing collection
 - Your return-streak counts
 - Whether you've seen the welcome screen, and your voice/sound toggles
@@ -37,9 +38,9 @@ None of these are requested or accessed. Keygarden has zero permissions beyond w
 
 ## Speech synthesis (the "voice coaching" toggle)
 
-When you turn on the 🔊 button, the app uses the browser's built-in `speechSynthesis` API to read key names and miss hints out loud. This is the same browser feature any website can use; it does not access your microphone or send audio anywhere. Turn it off if you don't want it.
+When you turn on voice coaching, the app uses the browser's built-in `speechSynthesis` feature to read key names and miss hints out loud. It does not use your microphone. Some browsers offer online voices, and those send the words to be spoken to the browser's own voice service.
 
-## Audio (the ♪ button)
+## Audio (the music note button)
 
 Sound is **off by default**. When enabled, the app synthesizes its own audio in-browser from math (sine waves and gain nodes via the Web Audio API). No audio files are downloaded, recorded, or sent anywhere.
 
@@ -50,7 +51,7 @@ If you click **Install** in your browser's address bar to add Keygarden as a Pro
 ## Auditing this for yourself
 
 - **Read the source**: open `index.html` in any text editor. The entire app — every keystroke handler, every save call, every audio routine — is plainly readable.
-- **Watch the network tab**: with browser dev tools open, you'll see the page load once (HTML + React from CDN + the icons) and then no further network requests during a session.
+- **Watch the network tab**: with browser dev tools open, you'll see the page, React, the font, the pictures and Google Analytics load. Nothing is sent when you press a key.
 - **Inspect localStorage**: dev tools → Application → Storage → `keygarden.v1` shows the exact JSON being saved.
 
 ## Contact

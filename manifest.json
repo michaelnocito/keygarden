@@ -1,13 +1,13 @@
 {
   "name": "Keygarden",
   "short_name": "Keygarden",
-  "description": "A calm typing trainer for the symbols data work runs on — practice the brackets, braces, and operators that slow you down in SQL, Python, Excel, Tableau, and Power BI.",
+  "description": "A calm typing trainer for the brackets, punctuation and symbols your field uses most.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#F5F7F8",
-  "theme_color": "#0E7490",
+  "background_color": "#ffffff",
+  "theme_color": "#0a7090",
   "categories": ["education", "productivity", "utilities"],
   "lang": "en-US",
   "icons": [

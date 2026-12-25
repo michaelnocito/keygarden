@@ -30,7 +30,7 @@ The on-screen finger hints and the "you hit X, the target is to the right" coach
 
 ## Privacy
 
-Keygarden collects nothing and sends nothing. There are no accounts, no analytics, and no network calls except loading the app itself (the hosted version loads React from a public CDN; the offline build loads nothing). What the app calls your "progress" is a single value stored in **your own browser's local storage** on **your** device. Clearing your browser data, or using the in-app **Reset**, erases it. No one else can see it, including the author.
+What you type and your progress stay on your device. The hosted page counts visits with Google Analytics, which you can switch off under Privacy choices at the bottom of the page. The offline file has no analytics. Your "progress" is a single value stored in **your own browser's local storage**. Clearing your browser data, or using **Reset** in Settings, erases it. See [PRIVACY.md](PRIVACY.md).
 
 ## Provided "as is"
 

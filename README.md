@@ -1,8 +1,8 @@
 # Keygarden
 
-**A calm typing trainer for the symbols data work actually runs on** — the brackets, braces, operators, colons, and quotes that slow you down in SQL, Python, Excel, Tableau, and Power BI.
+**A calm typing trainer for the brackets, punctuation and symbols your field uses most.** Six fields: Data & Analytics, General, Healthcare, Software / Web Dev, Cybersecurity / IT and Finance / Accounting.
 
-Most typing tutors drill prose. But if you write queries and scripts all day, the keys that trip you up aren't letters — they're `( ) [ ] { } : = _ * # | < >`. Keygarden focuses only on those, in a way that's meant to lower tension rather than add it.
+Most typing tutors drill prose. In everyday work, the keys that slow you down are often `( ) [ ] { } : = _ * # | < >`. Keygarden focuses on those, in a way that lowers tension.
 
 → **[Open Keygarden](https://michaelnocito.github.io/keygarden/)** (no install, runs in your browser)
 
@@ -12,25 +12,25 @@ Want it as an app on your taskbar? Open the link in **Chrome or Edge**, then cli
 
 ## What it does
 
-- **Drill keys** — a **structured curriculum** (not random): keys are introduced gradually in easy→hard chunks, each gets a little focused repetition, then they're **interleaved and spaced** so the ones you fumble keep coming back. A big **placement description sits above the key** ("Top number row, above the 3 — with Shift"), and a **terminal line echoes what you actually type** so you get real visual confirmation.
-- **Type snippets** — short, real lines of code tagged by track (SQL / Python / Excel / Tableau / Stats / Power BI). You type **every character, closers included** — like a real terminal — so the brackets and quotes get practiced too.
+- **Drill keys**: keys are introduced a few at a time, easiest first. Each gets a little focused repetition, then the ones you miss come back more often. The key's place on the keyboard is written above it ("Top number row, on the 3 key, with Shift"), and a row of slots shows what you typed.
+- **Type code**: words, phrases and lines from the field you picked, grouped into tracks (for example SQL, Python and Excel, or Vitals, Meds and Notes). You type **every character, closing brackets and quotes included**.
 - **Progress rail** — always alongside your practice (a left rail on desktop, up top on a narrow window): your **return streak**, a status report of your **most-missed keys** (ranked by miss rate) with a **"Drill just these →"** button for a focused session, the live sketch, an accuracy heatmap, and your finished sketches.
-- **A live sketch** — a little hand-drawn line **unfolds with every keystroke** (more when you're correct, a little when you miss), so it literally draws as you type — type faster and it draws faster. One drawing takes about a **five-minute session**; when it finishes, a **breathing break** pops up (five slow breaths), then you **save it to your collection or delete it** and a new, random drawing begins. Finished sketches collect in the **progress rail**, which also greets you with a gentle **return streak**. No timers, no grades, nothing to fail.
-- **A growing wildlife garden** — clean drill streaks and snippet completions grow a real backyard-habitat scene, one structure at a time (wildflowers → birdbath → bee house → bug hotel → berry shrubs → native oak → bat house → certified habitat). Once a structure exists, it starts attracting **visitors** — opening the Garden on a new day rolls 1-2 surprise sightings (common, uncommon, or rare) from everything you've unlocked so far, and every new species joins your **Field Journal**, a Pokédex-style collection (24 species total) with a fact about each one. Nothing wilts, nothing resets — it's a reason to check back even on a day you don't drill much.
+- **A live sketch**: a small line drawing grows with every key you press, more for a correct key and a little for a miss. One drawing takes about five minutes. Then you save it or delete it, and a new one starts.
+- **A growing wildlife garden**: twelve clean keys in a row, or one snippet with no misses, adds growth. Eight habitat parts unlock in order, from wildflowers to a certified habitat. Each day you visit, one or two species can stop by and join your **Field Journal** (24 species, each with a fact). Nothing wilts and nothing resets.
 
 A built-in **How it works** card (the **?** in the nav, open on your first visit) explains all of this in the app, including how to tune or silence the relax prompt.
 
-It also gives gentle, non-punishing feedback: a soft sound and a small visual on the moments that matter (a clean line, a clean streak), a quiet "soft-no" on a miss, plain-language coaching when you slip (*"You hit P — `]` is just to the right"*), and an optional breathe-prompt if it notices you tensing up.
+It also gives gentle feedback: plain coaching when you slip (*"You hit p. The ] key is just to the right."*), soft sound if you turn it on, and breathing breaks if you turn those on.
 
 ## How to use it (60 seconds)
 
 1. Open the link on a computer with a **physical keyboard** (it's a typing app — phones won't work). A **welcome splash** introduces the features the first time; it minimizes to the **?** button, which reopens it anytime.
 2. Start with **Drill keys** (the warm-up runs easiest keys first). The big card is your work area; your **progress rail** sits alongside it the whole time. Don't rush; there's no timer and no score.
-3. Switch to **Type snippets**, pick a track (or leave it on Mixed), and type the lines through. Closers fill themselves — just type the openers and content.
+3. Switch to **Type code**, pick a track (or stay on Mixed), and type the lines through, closing brackets and quotes included.
 4. Glance at the **progress rail** for the keys you miss most (with a **"Drill just these"** button), your sketch filling in, your return streak, and an accuracy heatmap.
-5. **Sound is off to start** — tap **♪** for gentle audio. In **⚙** you can switch the breathing breaks on/off and set how often they appear, and pick an art style.
+5. **Sound and breathing breaks are off to start.** Turn sound on with the music note, and breathing breaks on in Settings, where you also choose how often they appear.
 
-If it senses tension (a run of misses, or a long hesitation — never typing fast), it offers a **guided breathing break**: three slow breaths, exhale longer than inhale, to loosen your shoulders. It's visual-only, on by default, and you can turn it off in **⚙**.
+With breathing breaks on, a run of misses or long pauses (never fast typing) brings up three slow breaths, with a longer breath out than in. Finishing a sketch brings up five. It is visual only.
 
 Your progress, settings, and sound preference are saved automatically in your browser.
 
@@ -54,11 +54,11 @@ A realistic rhythm: ~5–10 minutes a day, most days, for two to three weeks. Th
 
 ## The sketch
 
-The sketch is the quiet payoff for practicing. It lives *on the typing screens* — a small charcoal drawing on paper, drawn in a pencil-with-a-little-color style. It's deliberately not a game-within-a-game; there's nothing to fail and nothing to chase:
+The sketch is the quiet payoff for practicing. It sits beside the on-screen keyboard: one continuous line on white. There is nothing to fail and nothing to chase:
 
-- **Practicing draws it.** Every clean snippet line, and every clean streak in the drill, adds one stroke to a single continuous line. Watch it fill in over a faint outline of where it's headed, right under the keys.
-- **Pick your style.** Choose an art pack in settings — **Charcoal** (default), **Watercolor**, **Abstract**, or **Celestial** (a calming night-sky mood). Every drawing renders in the style you pick.
-- **Save it or let it go.** Most drawings finish in about a five-minute session. When one's done you **save it to your collection or delete it**, then a new, randomly chosen drawing begins — a leaf, a wave, a sailboat, a coffee cup, a key…
+- **Practicing draws it.** Every key you press adds a bit of the line. Watch it fill in over a faint outline of where it is headed.
+- **Ten drawings.** A new one is picked at random each time.
+- **Save it or let it go.** When one is done you save it to your collection or delete it, then the next one begins.
 - **Coming back is rewarded.** **Progress** greets you with a gentle return streak that grows each day you show up. It never punishes a gap and never puts you on a clock — showing up at all is the point.
 
 Everything is saved alongside the rest in your browser.
@@ -74,14 +74,14 @@ Two builds are included:
 
 ## Privacy
 
-No accounts, no telemetry, no server. The app does not send any keystroke or any other data over the network. The full technical explanation is in **[PRIVACY.md](PRIVACY.md)** — short read.
+What you type never leaves your device, and there are no accounts. The hosted page counts visits with Google Analytics, which you can switch off under **Privacy choices** at the bottom of the page. The offline file makes no network calls. Full explanation: **[PRIVACY.md](PRIVACY.md)**.
 
 ## Tech
 
-Single-file React (no build step, no dependencies to install). All audio is synthesized in the browser with the Web Audio API — no sound files. The sketch is inline SVG, no images. Installable as a Progressive Web App (PWA) for offline use and a Start Menu shortcut, with no native download required.
+Single-file React (no build step). All audio is synthesized in the browser with the Web Audio API. The sketch and garden are inline SVG. The 3D pictures are Fluent Emoji by Microsoft (MIT, notice in `assets/art/`). Installable as a Progressive Web App for offline use.
 
-The visual design follows the **calm-analyst design system** shared across the analyst prep kits (Tableau Archaeology, the Analyst Prep Kit, and friends) — the same light theme, soft cards, blue accent, and system typography.
+The look is the soft modern style shared with Skill by Skill: Figtree type, a white background, flat rounded cards and one aqua accent.
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Free to use, share, fork, and build on.
+MIT. See [LICENSE](LICENSE).

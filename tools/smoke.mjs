@@ -153,7 +153,7 @@ for (let i = 0; i < 15; i++) {
 ok("clicking 'Try another' loads a different line (not stuck on the same one)", shuffled);
 
 // 5. settings: gear opens panel; enable breathing to reveal the sensitivity slider
-const gear = $("button").find((b) => b.textContent.trim() === "⚙");
+const gear = $("button").find((b) => b.getAttribute("aria-label") === "Settings");
 ok("settings gear exists", !!gear);
 gear && gear.dispatchEvent(new window.MouseEvent("click", { bubbles: true }));
 await new Promise((r) => setTimeout(r, 20));
@@ -287,7 +287,7 @@ try { const sk = JSON.parse(window.localStorage.getItem("keygarden.v1") || "{}")
 ok("Save adds the finished sketch to the collection", collected);
 
 // 9e. the welcome screen lists features and toggles from the nav (re-opens via ?)
-const helpBtn = $("button").find((b) => b.textContent.trim() === "?");
+const helpBtn = $("button").find((b) => b.getAttribute("aria-label") === "How it works");
 const welcomeWasClosed = !$(".kf-welcome")[0];
 // Open it via the ? button
 helpBtn && helpBtn.dispatchEvent(new window.MouseEvent("click", { bubbles: true }));
@@ -302,7 +302,7 @@ ok("welcome toggles from the nav", !!helpBtn && welcomeWasClosed && !$(".kf-welc
 let soundOff = false;
 try { soundOff = JSON.parse(window.localStorage.getItem("keygarden.v1") || "{}").muted === true; } catch (e) {}
 ok("sound is off by default", soundOff);
-if (!$(".kf-toggle")[0]) { const g = $("button").find((b) => b.textContent.trim() === "⚙"); g && g.dispatchEvent(new window.MouseEvent("click", { bubbles: true })); await new Promise((r) => setTimeout(r, 20)); }
+if (!$(".kf-toggle")[0]) { const g = $("button").find((b) => b.getAttribute("aria-label") === "Settings"); g && g.dispatchEvent(new window.MouseEvent("click", { bubbles: true })); await new Promise((r) => setTimeout(r, 20)); }
 ok("breathing-break on/off toggle exists in settings", !!$(".kf-toggle input")[0]);
 
 // 9g. the rail reports the most-missed keys, and "Drill just these" starts a focused drill
@@ -340,7 +340,7 @@ ok("garden.growth increments on clean-line milestone", gardenGrew);
 // 11. typing with audio muted must never throw
 let mutedNoThrow = true;
 try {
-  const muteBtn = $("button").find((b) => b.textContent.trim() === "♪");
+  const muteBtn = $("button").find((b) => b.getAttribute("aria-label") === "Sound");
   muteBtn && muteBtn.dispatchEvent(new window.MouseEvent("click", { bubbles: true }));
   await new Promise((r) => setTimeout(r, 10));
   clickBtn("Drill keys");
@@ -373,7 +373,7 @@ ok("cancel returns to the chosen field's drill", !!$(".kf-bigkey")[0] || !!$(".k
 // Make sure the settings panel is open (some prior tests toggled it). Idempotent helper.
 const openSettings = async () => {
   if ($(".kf-diffgrid")[0]) return; // already open
-  const g = $("button").find(b => b.textContent.trim() === "⚙");
+  const g = $("button").find(b => b.getAttribute("aria-label") === "Settings");
   g && g.dispatchEvent(new window.MouseEvent("click", { bubbles: true }));
   await new Promise(r => setTimeout(r, 30));
 };
@@ -389,7 +389,7 @@ const diffBtns = $(".kf-diffbtn");
 ok("difficulty picker has 3 presets", diffBtns.length === 3);
 ok("Fast/Normal/Stone labels render", /Fast Track/.test(root.textContent) && /Set in Stone/.test(root.textContent));
 ok("Normal is the default selection", !!$(".kf-diffbtn.on")[0] && /Normal/.test($(".kf-diffbtn.on")[0].textContent));
-const autoAdvanceCb = $(".kf-toggle input").find(i => /auto-advance/i.test(i.parentElement?.textContent || ""));
+const autoAdvanceCb = $(".kf-toggle input").find(i => /move up levels/i.test(i.parentElement?.textContent || ""));
 ok("auto-advance toggle exists in settings", !!autoAdvanceCb);
 ok("auto-advance defaults on", !!autoAdvanceCb && autoAdvanceCb.checked === true);
 
@@ -556,7 +556,7 @@ const gardenBtn12k = QS("button").find(b => /Garden/.test(b.textContent));
 gardenBtn12k && gardenBtn12k.dispatchEvent(new window.MouseEvent("click", { bubbles: true }));
 await new Promise(r => setTimeout(r, 60));
 ok("Field Journal shows 24/24 discovered when complete", /24\/24 discovered/.test(QS(".kf-coll-sub")[0]?.textContent || ""));
-ok("Field Journal shows the Master Naturalist completion message", /Master Naturalist/.test(QS("main")[0]?.textContent || ""));
+ok("Field Journal shows the every-species message", /spotted every species/.test(QS("main")[0]?.textContent || ""));
 
 console.log("FIRST DRILL TARGET:", JSON.stringify(firstTarget));
 console.log("FIRST SNIPPET TEXT:", JSON.stringify(snipText));
