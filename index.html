@@ -604,41 +604,16 @@
     .kf-visit-fact,.kf-journal-fact{overflow-wrap:anywhere}
   }
 
-  /* ── Look v05 (2026-12-25): 3D garden, keyboard that fits, practice first on narrow screens ── */
-  .kf-scene{position:relative;border-radius:20px;background:linear-gradient(180deg,#eaf7fc,#fbfefd);padding:92px 18px 16px;overflow:hidden}
-  .kf-scene.night{background:linear-gradient(180deg,#e2e6f6,#f8f9fe)}
-  .kf-skypic{position:absolute;left:22px;top:14px}
-  .kf-scene.night .kf-skypic{left:auto;right:22px}
-  .kf-plots{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0 8px}
-  .kf-plot{min-width:0;text-align:center}
-  .kf-spot{position:relative;height:0;padding-bottom:116%}
-  .kf-ob{position:absolute;display:block;user-select:none}
-  .kf-ob img{display:block;width:100%;height:auto;filter:drop-shadow(0 3px 4px rgba(20,40,70,.16))}
-  .kf-soil img{filter:none}
-  .kf-part{position:absolute;inset:0}
-  .kf-plot.locked .kf-part{filter:grayscale(.85);opacity:.4}
-  .kf-plot-name{display:block;margin-top:.5rem;font-size:.85rem;line-height:1.25;font-weight:700;color:var(--ink)}
-  .kf-plot.locked .kf-plot-name{color:var(--dim);font-weight:600}
-  .kf-drift{animation:beefloat 6s ease-in-out infinite}
-  .kf-firefly{animation:glow 4s ease-in-out infinite}
+  /* ── Look v05 (2026-12-25), v06 (2026-12-26: the garden that grows is back as one drawn place): keyboard that fits, practice first on narrow screens ── */
+  .kf-garden-svg{width:100%;display:block;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
   .kf-garden-wrap .kf-railcard{margin-top:1rem}
   .kf-mute.off .kf-pic{opacity:.7}
   .kf-key.wide,.kf-key.xwide,.kf-key.spc .kf-base{font-family:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:11px;font-weight:600}
   #root .kf-sketch-canvas,#root .kf-frame{border:0;background:linear-gradient(145deg,#f1fafd,#dff3fa)}
   #root .kf-sketch-row.inline .kf-sketch-canvas{border-radius:22px}
   #root .kf-frame{border-radius:12px}
-  @media (max-width:1099px){
-    .kf-plots{grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem 8px}
-  }
   @media (max-width:880px){.kf-work{order:1}.kf-rail{order:2}}
-  @media (max-width:560px){
-    .kf-scene{padding:74px 8px 14px}
-    .kf-skypic{left:12px;top:10px}
-    .kf-scene.night .kf-skypic{right:12px}
-    .kf-skypic .kf-pic{width:58px!important;height:58px!important}
-    .kf-plots{gap:.9rem 4px}
-  }
-  @media (max-width:420px){.kf-plot-name{font-size:.78rem}.kf-key.wide,.kf-key.xwide,.kf-key.spc .kf-base{font-size:10px}}
+  @media (max-width:420px){.kf-key.wide,.kf-key.xwide,.kf-key.spc .kf-base{font-size:10px}}
   @media (min-width:1024px){
     .kf-sitenav{max-width:none}
     .kf-sitenav .sn-foot ul{display:flex;flex-wrap:wrap;justify-content:center;gap:0 28px}
@@ -2317,17 +2292,39 @@ function GardenUnlockToast({step,onClose}){
   );
 }
 
-/* The garden scene: 3D pictures standing on 3D soil, one plot per habitat part, in unlock order.
-   Sizes and places are percentages of the plot, so a plot looks the same at every width.
-   Locked parts show as faded pictures with their name. */
-function Ob({n,x,b,w,cls,dur,onClick,k=0,act}){
-  return (
-    <span className={"kf-ob"+(cls?" "+cls:"")} style={{left:x+"%",bottom:b+"%",width:w+"%",animationDuration:dur?dur+"s":undefined,cursor:onClick?"pointer":undefined}} onClick={onClick}>
-      <img key={k} className={"art3d"+(k&&act?" "+act:"")} src={artSrc(n)} width="160" height={n==="soil"?52:160} alt="" decoding="async" draggable="false"/>
-    </span>
+// Single flower: stem + 5 petals + yellow center
+function GFlower({x,y,color,h=24,size=1,onClick,animKey=0}){
+  const r=4*size,cr=2.5*size;
+  const pts=Array.from({length:5},(_,i)=>{const a=(i/5)*Math.PI*2-Math.PI/2;return[Math.cos(a)*r*1.25,Math.sin(a)*r*1.25];});
+  return(
+    <g transform={`translate(${x},${y})`} onClick={onClick} style={{cursor:onClick?"pointer":"default"}}>
+      <g key={animKey} className={animKey?"kf-flower-sway":""}>
+        <line y1="0" y2={-h} stroke="#4a7a3c" strokeWidth={1.5*size}/>
+        {pts.map(([px,py],i)=><circle key={i} cx={px} cy={-h+py} r={r} fill={color}/>)}
+        <circle cy={-h} r={cr} fill="#ffeb3b"/>
+      </g>
+    </g>
   );
 }
-const FLOWERS=[[-2,15,36],[66,15,36],[14,20,40],[48,19,42],[33,8,36]]; // left, bottom, width
+
+// Gray silhouette of the next unlockable element so the user can see what's coming
+function GardenGhost({unlocked}){
+  const next=GARDEN_LADDER.find(l=>!unlocked.includes(l.id));
+  if(!next)return null;
+  const op=0.16;
+  const shapes={
+    wf:<g opacity={op}><GFlower x={78} y={195} color="#888" h={24}/><GFlower x={95} y={200} color="#888" h={21}/></g>,
+    water:<g opacity={op}><rect x="253" y="180" width="3" height="25" fill="#888" rx="1"/><ellipse cx="254" cy="180" rx="17" ry="5" fill="#888"/></g>,
+    bh:<g opacity={op}><rect x="162" y="173" width="3.5" height="28" fill="#888" rx="1"/><rect x="154" y="154" width="20" height="21" fill="#888" rx="2"/><path d="M152 154 L164 143 L176 154 Z" fill="#888"/></g>,
+    bug:<g opacity={op}><rect x="318" y="163" width="32" height="36" fill="#888" rx="2"/><path d="M315 163 L334 151 L353 163 Z" fill="#888"/></g>,
+    berry:<g opacity={op}><ellipse cx="414" cy="192" rx="24" ry="19" fill="#888"/><ellipse cx="447" cy="195" rx="18" ry="14" fill="#888"/></g>,
+    oak:<g opacity={op}><path d="M524 205 L520 130 L532 130 L538 205 Z" fill="#888"/><ellipse cx="528" cy="113" rx="42" ry="40" fill="#888"/></g>,
+    bat:<g opacity={op}><rect x="519" y="134" width="11" height="22" fill="#555" rx="1"/></g>,
+    cert:<g opacity={op}><rect x="619" y="174" width="26" height="18" fill="#888" rx="3"/></g>,
+  };
+  return shapes[next.id]||null;
+}
+
 function GardenScene({unlocked}){
   const has=id=>unlocked.includes(id);
   const night=has("bat");
@@ -2337,44 +2334,195 @@ function GardenScene({unlocked}){
   const bumpF=i=>setFk(a=>{const n=[...a];n[i]++;return n;});
   const bumpB=i=>{setBk(a=>{const n=[...a];n[i]++;return n;});audio.playBuzz();};
   const bumpR=i=>{setRk(a=>{const n=[...a];n[i]++;return n;});audio.playChirp();};
-  // the part itself, unlocked or faded
-  const parts={
-    wf:<>{FLOWERS.map(([x,b,w],i)=><Ob key={i} n="blossom" x={x} b={b} w={w} onClick={has("wf")?()=>bumpF(i):undefined} k={fk[i]} act="kf-flower-sway"/>)}</>,
-    water:<Ob n="fountain" x={13} b={16} w={74}/>,
-    bh:<Ob n="hut" x={16} b={17} w={68}/>,
-    bug:<><Ob n="herb" x={-4} b={18} w={50}/><Ob n="wood" x={20} b={15} w={66}/></>,
-    berry:<><Ob n="herb" x={-4} b={24} w={60}/><Ob n="herb" x={46} b={24} w={58}/><Ob n="blueberries" x={17} b={11} w={64}/></>,
-    oak:<Ob n="deciduous_tree" x={2} b={16} w={96}/>,
-    bat:<Ob n="bat" x={10} b={34} w={78} cls={night?"kf-drift":""} dur={8}/>,
-    cert:<Ob n="trophy" x={15} b={16} w={70}/>,
-  };
-  // who turns up once it is there
-  const guests={
-    wf:<><Ob n="honeybee" x={0} b={64} w={34} cls="kf-drift" dur={5} onClick={()=>bumpB(0)} k={bk[0]} act="kf-bee-dart"/><Ob n="butterfly" x={60} b={66} w={36} cls="kf-drift" dur={6.5}/></>,
-    water:<><Ob n="dove" x={0} b={62} w={42} cls="kf-drift" dur={7} onClick={()=>bumpR(0)} k={rk[0]} act="kf-bird-hop"/><Ob n="frog" x={64} b={8} w={34}/></>,
-    bh:<Ob n="honeybee" x={62} b={62} w={34} cls="kf-drift" dur={5.5} onClick={()=>bumpB(1)} k={bk[1]} act="kf-bee-dart"/>,
-    bug:<Ob n="lady_beetle" x={64} b={8} w={32}/>,
-    berry:<Ob n="bird" x={34} b={62} w={38} cls="kf-drift" dur={6} onClick={()=>bumpR(1)} k={rk[1]} act="kf-bird-hop"/>,
-    oak:<Ob n="bird" x={66} b={12} w={34} cls="kf-drift" dur={7.5} onClick={()=>bumpR(2)} k={rk[2]} act="kf-bird-hop"/>,
-    bat:<><Ob n="sparkles" x={6} b={14} w={32} cls="kf-firefly" dur={3.2}/><Ob n="sparkles" x={62} b={18} w={28} cls="kf-firefly" dur={4.1}/></>,
-    cert:<><Ob n="butterfly" x={-2} b={62} w={32} cls="kf-drift" dur={7}/><Ob n="bird" x={68} b={58} w={34} cls="kf-drift" dur={6} onClick={()=>bumpR(3)} k={rk[3]} act="kf-bird-hop"/></>,
-  };
   return(
-    <div className={"kf-scene"+(night?" night":"")} role="img" aria-label="Your biodiversity garden">
-      <div className="kf-skypic">{night?<Pic n="crescent_moon" size={72}/>:<Pic n="sun" size={72}/>}</div>
-      <div className="kf-plots">
-        {GARDEN_LADDER.map(l=>(
-          <div key={l.id} className={"kf-plot"+(has(l.id)?"":" locked")}>
-            <div className="kf-spot">
-              <Ob n="soil" x={-3} b={0} w={106} cls="kf-soil"/>
-              <div className="kf-part">{parts[l.id]}</div>
-              {has(l.id)&&guests[l.id]}
-            </div>
-            <span className="kf-plot-name">{cap(l.name)}</span>
-          </div>
+    <svg className="kf-garden-svg" viewBox="0 0 700 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Your biodiversity garden">
+      <defs>
+        <linearGradient id="gsky" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stopColor={night?"#1a2744":"#b8d4f0"}/>
+          <stop offset="100%" stopColor={night?"#2d4a6e":"#d0e8f5"}/>
+        </linearGradient>
+      </defs>
+      <rect width="700" height="195" fill="url(#gsky)"/>
+      {night
+        ?<><circle cx="625" cy="38" r="20" fill="#e8eaf6" opacity="0.9"/><circle cx="635" cy="30" r="18" fill="#1a2744" opacity="0.95"/>
+           {[[180,28],[295,18],[425,35],[545,22],[650,50]].map(([sx,sy],i)=><circle key={i} cx={sx} cy={sy} r="1.5" fill="#fff" opacity="0.65"/>)}
+          </>
+        :<circle cx="90" cy="44" r="24" fill="#f9d71c" opacity="0.88"/>
+      }
+      {/* Ground layers */}
+      <path d="M0 190 Q175 178 350 188 Q525 200 700 183 L700 240 L0 240 Z" fill={night?"#244a1e":"#4a9a3c"}/>
+      <path d="M0 206 Q175 198 350 204 Q525 213 700 200 L700 240 L0 240 Z" fill={night?"#1a3615":"#3d7a30"}/>
+
+      {/* 1 — Native wildflowers → bees + butterflies */}
+      {has("wf")&&<g>
+        <GFlower x={60} y={200} color="#e8709a" h={22} onClick={()=>bumpF(0)} animKey={fk[0]}/>
+        <GFlower x={78} y={195} color="#a855f7" h={26} onClick={()=>bumpF(1)} animKey={fk[1]}/>
+        <GFlower x={95} y={200} color="#f59e42" h={21} onClick={()=>bumpF(2)} animKey={fk[2]}/>
+        <GFlower x={115} y={196} color="#e8709a" h={24} onClick={()=>bumpF(3)} animKey={fk[3]}/>
+        <GFlower x={133} y={201} color="#a855f7" h={19} size={0.82} onClick={()=>bumpF(4)} animKey={fk[4]}/>
+        <g className="kf-bee" style={{animation:"beefloat 3.2s ease-in-out infinite",cursor:"pointer"}} transform="translate(73,174)" onClick={()=>bumpB(0)}>
+          <g key={"b0-"+bk[0]} className={bk[0]?"kf-bee-dart":""}>
+            <ellipse rx="5.5" ry="3.8" fill="#f9d71c"/>
+            <ellipse cx="2.5" ry="3.5" rx="2.5" fill="#1a1a1a" opacity="0.7"/>
+            <ellipse cx="-3" cy="-4" rx="5" ry="2.2" fill="rgba(255,255,255,.62)" transform="rotate(-32)"/>
+            <ellipse cx="3" cy="-4" rx="5" ry="2.2" fill="rgba(255,255,255,.62)" transform="rotate(32)"/>
+          </g>
+        </g>
+        <g className="kf-butterfly" style={{animation:"beefloat 5.1s ease-in-out infinite .9s"}} transform="translate(120,157)">
+          <g style={{animation:"flutter 1.4s ease-in-out infinite"}}>
+            <path d="M0,0 C-9,-11 -18,-7 -13,0 C-18,7 -9,11 0,0" fill="#6366f1" opacity=".82"/>
+            <path d="M0,0 C9,-11 18,-7 13,0 C18,7 9,11 0,0" fill="#8b5cf6" opacity=".82"/>
+          </g>
+          <ellipse ry="4" rx="1.5" fill="#2d1b4e"/>
+        </g>
+      </g>}
+
+      {/* 2 — Birdbath → dragonflies, frog, first songbirds */}
+      {has("water")&&<g>
+        <rect x="253" y="180" width="3" height="25" fill="#9ba6b0" rx="1"/>
+        <ellipse cx="254" cy="180" rx="17" ry="5" fill="#aab8c2"/>
+        <ellipse cx="254" cy="178" rx="15" ry="3.5" fill="#78bcd8" opacity="0.85"/>
+        <ellipse cx="251" cy="177" rx="5.5" ry="1.4" fill="none" stroke="#fff" strokeWidth="0.7" opacity="0.5"/>
+        <g transform="translate(270,207)">
+          <ellipse rx="6" ry="4.5" fill="#4a8a40"/>
+          <circle cx="-3.5" cy="-3" r="2.5" fill="#4a8a40"/>
+          <circle cx="3.5" cy="-3" r="2.5" fill="#4a8a40"/>
+          <circle cx="-3.5" cy="-3" r="1.2" fill="#d4f0d0"/>
+          <circle cx="3.5" cy="-3" r="1.2" fill="#d4f0d0"/>
+        </g>
+        <g className="kf-dragonfly" style={{animation:"beefloat 3.5s ease-in-out infinite .3s"}} transform="translate(242,163)">
+          <ellipse rx="6" ry="1.4" fill="#0ea5e9" transform="rotate(-15)"/>
+          <ellipse cx="-3" cy="-2.5" rx="6.5" ry="2" fill="rgba(186,230,253,.78)" transform="rotate(-38)"/>
+          <ellipse cx="2" cy="-2.5" rx="6.5" ry="2" fill="rgba(186,230,253,.78)" transform="rotate(38)"/>
+        </g>
+        <g className="kf-bird" style={{animation:"beefloat 7s ease-in-out infinite 2s",cursor:"pointer"}} transform="translate(226,155)" onClick={()=>bumpR(0)}>
+          <g key={"r0-"+rk[0]} className={rk[0]?"kf-bird-hop":""}>
+            <path d="M0,0 L-8,4 M0,0 L8,4" fill="none" stroke="#52525B" strokeWidth="2" strokeLinecap="round"/>
+          </g>
+        </g>
+      </g>}
+
+      {/* 3 — Bee house → solitary bees */}
+      {has("bh")&&<g>
+        <rect x="162" y="173" width="3.5" height="28" fill="#7a5030" rx="1"/>
+        <rect x="154" y="154" width="20" height="21" fill="#c8a558" rx="2"/>
+        <path d="M152 154 L164 143 L176 154 Z" fill="#7a5030"/>
+        <circle cx="161" cy="163" r="2.2" fill="#4a2f0e"/>
+        <circle cx="167" cy="163" r="2.2" fill="#4a2f0e"/>
+        <circle cx="164" cy="169" r="1.8" fill="#4a2f0e"/>
+        <g className="kf-bee" style={{animation:"beefloat 2.8s ease-in-out infinite .5s",cursor:"pointer"}} transform="translate(148,150)" onClick={()=>bumpB(1)}>
+          <g key={"b1-"+bk[1]} className={bk[1]?"kf-bee-dart":""}>
+            <ellipse rx="4.5" ry="3.2" fill="#f9d71c"/>
+            <ellipse cx="2" ry="3" rx="2" fill="#1a1a1a" opacity="0.65"/>
+            <ellipse cx="-2.5" cy="-3.5" rx="4" ry="1.8" fill="rgba(255,255,255,.6)" transform="rotate(-28)"/>
+            <ellipse cx="2.5" cy="-3.5" rx="4" ry="1.8" fill="rgba(255,255,255,.6)" transform="rotate(28)"/>
+          </g>
+        </g>
+      </g>}
+
+      {/* 4 — Bug hotel + leaf pile → ladybugs, lacewings */}
+      {has("bug")&&<g>
+        <rect x="318" y="163" width="32" height="36" fill="#c8a558" rx="2"/>
+        <path d="M315 163 L334 151 L353 163 Z" fill="#7a5030"/>
+        <line x1="318" y1="181" x2="350" y2="181" stroke="#7a5030" strokeWidth="1.2"/>
+        <line x1="334" y1="163" x2="334" y2="199" stroke="#7a5030" strokeWidth="1.2"/>
+        <circle cx="342" cy="170" r="2.1" fill="#5c3d1e"/>
+        <circle cx="342" cy="175" r="2.1" fill="#5c3d1e"/>
+        <circle cx="325" cy="171" r="2" fill="#5c3d1e" opacity="0.7"/>
+        <ellipse cx="329" cy="202" rx="17" ry="3.5" fill="#a07030" opacity="0.72"/>
+        <ellipse cx="337" cy="202" rx="10" ry="2.5" fill="#c8a558" opacity="0.6"/>
+        <g transform="translate(332,183)">
+          <circle r="4.5" fill="#d41c1c"/>
+          <line y1="-4.5" y2="4.5" stroke="#111" strokeWidth="0.9"/>
+          <circle cx="-2" cy="-2" r="1.2" fill="#111"/>
+          <circle cx="2" cy="1.5" r="1.1" fill="#111"/>
+          <circle cx="-1" cy="2" r="1" fill="#111"/>
+          <circle cx="2" cy="-1" r="1" fill="#111"/>
+        </g>
+      </g>}
+
+      {/* 5 — Berry shrubs → more songbirds, migrators */}
+      {has("berry")&&<g>
+        <ellipse cx="414" cy="192" rx="24" ry="19" fill={night?"#1d4e1a":"#2d6a1f"}/>
+        <ellipse cx="447" cy="195" rx="18" ry="14" fill={night?"#234f20":"#346b24"}/>
+        {[[-8,-5],[5,-11],[13,-3],[-12,0],[1,3],[9,-8],[-4,5]].map(([bx,by],i)=>(
+          <circle key={i} cx={414+bx} cy={192+by} r="3.5" fill={i%2?"#7a1a1a":"#c03030"}/>
         ))}
-      </div>
-    </div>
+        {[[-6,-3],[6,-8],[9,-1],[-9,-1],[1,4]].map(([bx,by],i)=>(
+          <circle key={i} cx={447+bx} cy={195+by} r="3" fill={i%2?"#5d2080":"#8b34b5"}/>
+        ))}
+        <g className="kf-bird" style={{animation:"beefloat 6s ease-in-out infinite 1.2s",cursor:"pointer"}} transform="translate(415,172)" onClick={()=>bumpR(1)}>
+          <g key={"r1-"+rk[1]} className={rk[1]?"kf-bird-hop":""}>
+            <ellipse rx="7" ry="4.5" fill="#c4763a"/>
+            <circle cx="-4" cy="-1.5" r="4.5" fill="#c4763a"/>
+            <path d="M-8.5,-2 L-15,-3 L-8.5,-.5 Z" fill="#c4763a"/>
+            <circle cx="-5" cy="-2" r="1.2" fill="#fff"/>
+            <circle cx="-5" cy="-2" r="0.7" fill="#111"/>
+          </g>
+        </g>
+      </g>}
+
+      {/* 6 — Native oak + nest box → nesting birds (chickadees) */}
+      {has("oak")&&<g>
+        <path d="M524 205 L520 130 L532 130 L538 205 Z" fill="#7a4f20"/>
+        <ellipse cx="528" cy="113" rx="42" ry="40" fill={night?"#1a4010":"#2d6a1f"}/>
+        <ellipse cx="508" cy="126" rx="27" ry="22" fill={night?"#1e4a14":"#3d7a2f"}/>
+        <ellipse cx="550" cy="125" rx="24" ry="20" fill={night?"#1e4a14":"#3d7a2f"}/>
+        <circle cx="514" cy="150" r="4" fill="#8b6914"/>
+        <rect x="512" y="143" width="4" height="5" fill="#5c3d1e" rx="1"/>
+        <rect x="537" y="150" width="15" height="13" fill="#c8a558" rx="2"/>
+        <circle cx="544" cy="154" r="3.2" fill="#5c3d1e"/>
+        <g className="kf-bird" style={{animation:"beefloat 7.5s ease-in-out infinite .5s",cursor:"pointer"}} transform="translate(543,143)" onClick={()=>bumpR(2)}>
+          <g key={"r2-"+rk[2]} className={rk[2]?"kf-bird-hop":""}>
+            <ellipse rx="5" ry="4" fill="#d4d0c8"/>
+            <circle cx="-3.5" cy="-1.5" r="4" fill="#111"/>
+            <path d="M-7.5,-2 L-13,-3 L-7.5,-.5 Z" fill="#666"/>
+            <circle cx="-4" cy="-2.5" r="1.2" fill="#fff"/>
+            <circle cx="-4" cy="-2.5" r="0.6" fill="#111"/>
+          </g>
+        </g>
+      </g>}
+
+      {/* 7 — Bat house → bats + fireflies (unlocks night sky) */}
+      {has("bat")&&<g>
+        {has("oak")
+          ?<><rect x="519" y="134" width="11" height="22" fill="#3a2010" rx="1"/><rect x="517" y="132" width="15" height="4" fill="#2a1808" rx="1"/></>
+          :<><rect x="474" y="155" width="3.5" height="46" fill="#7a5030" rx="1"/><rect x="466" y="138" width="19" height="20" fill="#3a2010" rx="1"/><rect x="464" y="135" width="23" height="5" fill="#2a1808" rx="1"/></>
+        }
+        <g className="kf-bat" style={{animation:"batflight 8s ease-in-out infinite"}} transform="translate(480,102)">
+          <path d="M0,0 C-12,-9 -22,-1 -14,6 C-9,3 -4,1 0,0" fill="#2d1b4e" opacity=".88"/>
+          <path d="M0,0 C12,-9 22,-1 14,6 C9,3 4,1 0,0" fill="#2d1b4e" opacity=".88"/>
+          <ellipse rx="4" ry="3.5" fill="#3d2460"/>
+          <circle cx="-1.5" cy="-2" r="1.5" fill="#5a3880"/>
+          <circle cx="1.5" cy="-2" r="1.5" fill="#5a3880"/>
+        </g>
+        {[[458,184],[488,173],[510,187],[470,193],[498,197]].map(([fx,fy],i)=>(
+          <circle key={i} className="kf-firefly" cx={fx} cy={fy} r="2.5" fill="#a8ff78"
+            style={{animation:`glow ${1.4+i*0.35}s ease-in-out infinite ${i*0.28}s`}} opacity="0.75"/>
+        ))}
+      </g>}
+
+      {/* 8 — Certified habitat → hummingbirds + diverse butterflies */}
+      {has("cert")&&<g>
+        <rect x="630" y="190" width="4" height="15" fill="#7a5c3a" rx="1"/>
+        <rect x="619" y="174" width="26" height="18" fill="#fff" rx="3" stroke="#047857" strokeWidth="1.5"/>
+        <text x="632" y="184" textAnchor="middle" fontSize="6" fill="#047857" fontWeight="700" fontFamily="system-ui,sans-serif">CERTIFIED</text>
+        <text x="632" y="190" textAnchor="middle" fontSize="5.5" fill="#52525B" fontFamily="system-ui,sans-serif">HABITAT ✓</text>
+        <g className="kf-bird" style={{animation:"beefloat 3.8s ease-in-out infinite .6s",cursor:"pointer"}} transform="translate(608,151)" onClick={()=>bumpR(3)}>
+          <g key={"r3-"+rk[3]} className={rk[3]?"kf-bird-hop":""}>
+            <ellipse rx="6.5" ry="3" fill="#059669"/>
+            <ellipse cx="-4.5" cy="0" rx="5" ry="3" fill="#047857"/>
+            <path d="M-9,0 L-17,-.5" stroke="#333" strokeWidth="1.2" fill="none" strokeLinecap="round"/>
+            <circle cx="-5" cy="-.5" r="1.2" fill="#ecfdf5"/>
+            <circle cx="-5" cy="-.5" r=".65" fill="#111"/>
+            <ellipse cx="1" cy="-3" rx="5" ry="1.8" fill="rgba(16,185,129,.45)" transform="rotate(-15)"/>
+            <ellipse cx="1" cy="3" rx="5" ry="1.8" fill="rgba(16,185,129,.45)" transform="rotate(15)"/>
+          </g>
+        </g>
+      </g>}
+
+      <GardenGhost unlocked={unlocked}/>
+    </svg>
   );
 }
 
@@ -2545,7 +2693,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
 </script>
 <script>window.SITE_NAV = {crumb:['Michael Nocito','https://michaelnocito.github.io/','Keygarden'],
   links:[['Home','https://michaelnocito.github.io/'],['Privacy','https://michaelnocito.github.io/privacy.html'],['Contact','https://michaelnocito.github.io/analyst-prep-kit/contact.html'],['References','https://michaelnocito.github.io/references/']],
-  legal:'Names and data are made up. © 2026 Michael Nocito · Keygarden v5 · Pictures: Fluent Emoji by Microsoft (MIT)'};</script>
+  legal:'Names and data are made up. © 2026 Michael Nocito · Keygarden v6 · Pictures: Fluent Emoji by Microsoft (MIT)'};</script>
 <script>
 /* site-standards plain v01 (2026-12-01): breadcrumb + site nav with Privacy choices for non-Candy pages.
    Page sets window.SITE_NAV = {crumb:[label, href, current], links:[[label, href], ...], privacy:url, legal:'line'} first.

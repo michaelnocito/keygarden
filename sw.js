@@ -4,7 +4,7 @@
      New deploys appear on the next refresh — no manual cache clear, no incognito needed.
    - Versioned static assets (icons, manifest, CDN deps) → CACHE-FIRST with stale-while-revalidate.
    Bump CACHE when this file's logic changes; old caches are pruned on activate. */
-const CACHE = "keygarden-v5";
+const CACHE = "keygarden-v6";
 const SHELL = [
   "./",
   "./index.html",
